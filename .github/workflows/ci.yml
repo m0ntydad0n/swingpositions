@@ -69,8 +69,10 @@ jobs:
           node-version: "22"
       - name: Agent Skills are discoverable (npx skills add . --list)
         run: |
-          npx -y skills add . --list | tee /tmp/skills.txt
-          grep -q "Found 2 skills" /tmp/skills.txt
+          # the skills CLI prints its report on stderr, with colour codes
+          npx -y skills add . --list 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | tee /tmp/skills.txt
+          grep -q "swing-positions" /tmp/skills.txt
+          grep -q "swing-coach" /tmp/skills.txt
       - name: Claude Code plugin and marketplace manifests
         run: |
           npm install -g @anthropic-ai/claude-code
