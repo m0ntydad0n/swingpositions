@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "swingpositions"
-version = "0.2.0rc1"
+version = "0.2.0"
 description = "Find the ten golf swing P-positions (P1-P10) and tempo in a down-the-line swing video."
 readme = "README.md"
 license = "Apache-2.0"

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0rc1 (unreleased)
+## 0.2.0 (2026-12-05)
 
 Coach Brain.
 
@@ -20,7 +20,7 @@ Coach Brain.
 - `examples/coach/`: Coach Brain output for the three example swings (no profiles, no baseline); the example
   swings' tracks are committed next to them.
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-04)
 
 First release.
 

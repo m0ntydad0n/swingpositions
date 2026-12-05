@@ -12,7 +12,7 @@ their profile (below) so the read follows their plan instead of competing with i
 ## Quick start
 
 ```sh
-pip install git+https://github.com/m0ntydad0n/swingpositions
+pip install swingpositions
 swingpositions analyze swing.mp4 --out swing.json --save-track swing.npz
 swingpositions coach swing.json --out coach/            # coach/coach_report.json + coach/READOUT.md
 ```
