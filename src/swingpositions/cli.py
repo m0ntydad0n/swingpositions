@@ -393,6 +393,23 @@ def cmd_profile(args):
     return 0
 
 
+def agent_guide_text():
+    """The agent guide (docs/agent-guide.md): packaged in the wheel, read from the source tree otherwise."""
+    from importlib import resources
+
+    node = resources.files("swingpositions").joinpath("data/agent-guide.md")
+    if node.is_file():
+        return node.read_text(encoding="utf-8")
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "agent-guide.md")
+    with open(src, encoding="utf-8") as f:
+        return f.read()
+
+
+def cmd_guide(args):
+    print(agent_guide_text(), end="")
+    return 0
+
+
 def cmd_mcp(args):
     from .mcp_server import serve_stdio
 
@@ -403,9 +420,9 @@ def build_parser():
     ap = argparse.ArgumentParser(
         prog="swingpositions",
         description="Golf swing P1-P10 positions and tempo from a down-the-line video (right-handed golfer).",
-        epilog="New here, or an AI agent setting this up? Run `swingpositions doctor`, then `swingpositions quickstart "
-        "--example` (or `quickstart VIDEO ...`); add --json for machine-readable output. Agent guide: "
-        "https://github.com/m0ntydad0n/swingpositions/blob/main/docs/agent-guide.md",
+        epilog="New here, or an AI agent setting this up? Read `swingpositions guide` first, then run `swingpositions "
+        "doctor` and `swingpositions quickstart --example` (or `quickstart VIDEO ...`); add --json for "
+        "machine-readable output.",
     )
     ap.add_argument("--version", action="version", version=f"swingpositions {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -449,6 +466,12 @@ def build_parser():
     )
     q.add_argument("--json", action="store_true", help="print the JSON summary (for agents) instead of text")
     q.set_defaults(func=cmd_quickstart)
+
+    gd = sub.add_parser(
+        "guide",
+        help="print the guide for AI agents (onboarding script, explanations, troubleshooting, JSON shapes)",
+    )
+    gd.set_defaults(func=cmd_guide)
 
     x = sub.add_parser("explain", help="plain-language explanation of a position (P1-P10) or a topic")
     x.add_argument(

@@ -40,7 +40,8 @@ Install swingpositions and help me analyze my golf swing videos.
 The agent runs `swingpositions doctor`, asks you at most three questions (where your videos are, how they were
 filmed, whether you have a coach), runs `swingpositions quickstart` and explains the result. Without videos it shows
 you the three example swings first. Everything still runs locally. The agent instructions are in
-[docs/agent-guide.md](docs/agent-guide.md) (also [llms.txt](llms.txt)); to give your agent the skills up front:
+[docs/agent-guide.md](docs/agent-guide.md) (also `swingpositions guide` and [llms.txt](llms.txt)); to give your agent
+the skills up front:
 
 ```sh
 npx skills add m0ntydad0n/swingpositions                         # Agent Skills, for most coding agents
@@ -143,6 +144,7 @@ model storage on first use, checked against a pinned SHA-256 and kept in `~/.cac
 ## Usage
 
 ```sh
+swingpositions guide                             # instructions for AI agents (onboarding, explanations, JSON)
 swingpositions doctor [--json] [--fix]           # is this machine ready? (ok / warn / fail, one-line fixes)
 swingpositions quickstart VIDEO [VIDEO ...] [--coach coach.json] [--out DIR] [--serve PORT] [--json]
 swingpositions quickstart --example              # the three example swings, end to end

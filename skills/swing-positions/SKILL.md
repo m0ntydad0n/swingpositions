@@ -10,7 +10,8 @@ metadata:
 
 # Swing positions: onboard, analyze, explain
 
-Drive the real `swingpositions` CLI. Read the JSON it prints; never invent numbers.
+Drive the real `swingpositions` CLI. Read the JSON it prints; never invent numbers. The full agent guide
+(troubleshooting, JSON shapes, exit codes) is `swingpositions guide`.
 
 ## 1. Install and check
 
@@ -67,6 +68,7 @@ From the quickstart JSON (`swings[].tempo`, `swings[].positions`, `coach.headlin
 
 <!-- skill-test: CI runs this block against the example swings -->
 ```sh
+swingpositions guide > agent-guide.md
 swingpositions doctor --json --offline
 swingpositions quickstart --example --json --out swing-results
 swingpositions explain P7

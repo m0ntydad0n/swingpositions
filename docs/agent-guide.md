@@ -1,7 +1,7 @@
 # swingpositions for AI agents
 
 Instructions for an AI agent that installs swingpositions for a user and helps them understand their golf swing.
-Everything below is checked against the code (`src/swingpositions/cli.py` and the modules it calls). Paths are
+The installed package prints this guide with `swingpositions guide`. Everything below is checked against the code (`src/swingpositions/cli.py` and the modules it calls). Paths are
 relative to the repository root.
 
 ## What this is
@@ -185,6 +185,7 @@ stderr, so stdout holds only the JSON. `SWINGPOSITIONS_DEBUG=1` shows full trace
 
 | command | what it does |
 |---|---|
+| `swingpositions guide` | print this guide |
 | `swingpositions doctor [--json] [--fix] [--offline]` | readiness checks |
 | `swingpositions quickstart [VIDEO ...] [--example] [--coach coach.json] [--out DIR] [--capture-fps N] [--serve PORT] [--open] [--ffmpeg auto\|none\|PATH] [--retrack] [--json]` | analyse, coach, build the viewer, summarise |
 | `swingpositions analyze VIDEO [--capture-fps N] [--out result.json] [--save-track t.npz] [--stills DIR] [--json]` | positions and tempo for one video |

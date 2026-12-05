@@ -199,6 +199,28 @@ def test_explain_every_position_and_topic(capsys):
     assert _json_out(capsys)["error"]["kind"] == "invalid_input"
 
 
+def test_guide_prints_the_agent_guide(capsys):
+    assert cli.main(["guide"]) == 0
+    text = capsys.readouterr().out
+    assert "## Onboarding script" in text and "## Exit codes" in text and "swingpositions doctor --json" in text
+    docs = REPO / "docs" / "agent-guide.md"
+    if docs.is_file():
+        assert text == docs.read_text(encoding="utf-8")
+
+
+def test_agent_guide_names_only_real_commands_and_options():
+    """Every `swingpositions <cmd> --flag` in the guide is a real subcommand and option (claims traced to code)."""
+    text = cli.agent_guide_text()
+    code = re.findall(r"```sh\n(.*?)```", text, re.S) + re.findall(r"`([^`\n]+)`", text)
+    parser = cli.build_parser()
+    subs = parser._subparsers._group_actions[0].choices
+    for cmd, rest in re.findall(r"swingpositions ([a-z]+)((?: [^`|\n#]*)?)", "\n".join(code)):
+        assert cmd in subs, cmd
+        opts = {o for a in subs[cmd]._actions for o in a.option_strings}
+        for flag in re.findall(r"(--[a-z][a-z-]+)", rest):
+            assert flag in opts, (cmd, flag)
+
+
 def test_explain_confidence_values_match_the_analyzer():
     """Every confidence named in the text is one the analyzer can write."""
     src = (Path(cli.__file__).parent / "analyzer.py").read_text()

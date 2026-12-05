@@ -54,6 +54,10 @@ swingpositions = "swingpositions.cli:main"
 [tool.hatch.build.targets.wheel]
 packages = ["src/swingpositions"]
 
+[tool.hatch.build.targets.wheel.force-include]
+# the agent guide ships in the wheel so `swingpositions guide` works offline (one source: docs/agent-guide.md)
+"docs/agent-guide.md" = "swingpositions/data/agent-guide.md"
+
 [tool.hatch.build.targets.sdist]
 include = ["src/swingpositions", "tests", "docs", "scripts", "skills", "README.md", "llms.txt", "LICENSE", "NOTICE", "CHANGELOG.md", "pyproject.toml"]
 

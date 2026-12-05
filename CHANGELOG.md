@@ -14,6 +14,7 @@ the result.
   a clone, or downloads them once from GitHub (about 16 MB, SHA-256 pinned, cached; `SWINGPOSITIONS_EXAMPLES_DIR`
   for a local copy) and analyses their saved tracks (no pose model needed; `--retrack` runs pose estimation).
   Works offline with local videos and a cached model.
+- `swingpositions guide` prints the agent guide (shipped in the wheel, so it works offline).
 - `swingpositions explain [P1..P10|tempo|confidence|flags|capture-fps|video-limits|filming|coach]` and
   `swingpositions profile template|validate` (coach and player profile templates ship in the package).
 - `--json` on `analyze`, `coach`, `doctor`, `quickstart`, `explain` and `profile validate`; failures print
