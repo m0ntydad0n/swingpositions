@@ -27,7 +27,10 @@ classifiers = [
 ]
 dependencies = [
     "numpy>=1.23",
-    "scipy>=1.9",
+    "scipy>=1.9; python_version >= '3.11' or sys_platform != 'darwin'",
+    # SciPy 1.15.x macOS arm64 wheels for Python 3.10 fail to load on recent macOS (dyld rejects a
+    # zero-fill __thread_bss section); 1.14.1 is the newest that loads there.
+    "scipy>=1.9,<1.15; python_version < '3.11' and sys_platform == 'darwin'",
     # MediaPipe pulls in opencv-contrib-python; we use the same OpenCV build so there is one cv2.
     "mediapipe>=0.10.14",
     "opencv-contrib-python>=4.8",
