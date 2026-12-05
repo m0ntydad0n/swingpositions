@@ -40,4 +40,4 @@ jobs:
         run: |
           python -m venv /tmp/venv
           /tmp/venv/bin/pip install dist/*.whl pytest
-          cd tests && /tmp/venv/bin/python -m pytest -q ..
+          /tmp/venv/bin/python -m pytest -q tests  # src/ layout: imports resolve to the installed wheel
