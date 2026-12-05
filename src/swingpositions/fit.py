@@ -17,7 +17,8 @@ as ``<swing id>.npz`` (``swingpositions track VIDEO --out DIR/<swing id>.npz``).
 
 Fitting has two parts:
 1. Hand-height thresholds for P2, P3, P5, P6, P8, P9: the median hand height at the labelled frames of the
-   slow-motion swings (real-time footage is too coarse to give clean values).
+   slow-motion swings (real-time footage is too coarse to give clean values); positions without
+   slow-motion labels keep the bundled thresholds.
 2. Biases: for every cue, the median difference between the label and the cue's frame (in 120 fps frames),
    two rounds so that later cues see the corrected earlier ones.
 """
@@ -30,7 +31,7 @@ import os
 
 import numpy as np
 
-from .analyzer import analyze_track, decide_capture_fps
+from .analyzer import analyze_track, decide_capture_fps, load_default_params
 from .features import SHORT, clip_features
 
 BASE = {
@@ -112,8 +113,12 @@ def usable(label, i):
 def fit(train, base=None):
     """Fit parameters on [(swing id, label, track)]. Returns a params dict."""
     P = copy.deepcopy(base or BASE)
+    defaults = load_default_params()
     # thresholds: hand height at the labelled frames of slow-motion swings
+    # (no slow-motion labels for a position -> keep the bundled threshold)
     for name in ["P2", "P3", "P5", "P6", "P8", "P9"]:
+        if base is None:
+            P["thr_" + name] = defaults["thr_" + name]
         i = SHORT.index(name)
         vals = []
         for _sid, l, z in train:

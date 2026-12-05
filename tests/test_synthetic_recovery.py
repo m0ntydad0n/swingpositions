@@ -147,3 +147,12 @@ def test_fit_thresholds_use_slow_motion_only():
     # planted signals cross the bundled thresholds at the labelled frames, so the fit finds them again
     for name in ["P2", "P5", "P6", "P8"]:
         assert P["thr_" + name] == pytest.approx(base["thr_" + name], abs=0.08), name
+
+
+def test_fit_on_real_time_only_keeps_bundled_thresholds():
+    from swingpositions.fit import fit
+
+    P = fit(_dataset([(30, 1.0), (30, 0.9), (30, 1.1)]))
+    base = load_default_params()
+    for name in ["P2", "P3", "P5", "P6", "P8", "P9"]:
+        assert P["thr_" + name] == base["thr_" + name]
