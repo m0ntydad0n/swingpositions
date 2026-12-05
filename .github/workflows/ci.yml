@@ -46,8 +46,34 @@ jobs:
         run: |
           pip install build
           python -m build
-      - name: Install wheel and test (no network needed by the tests)
+      - name: Install wheel (with the MCP extra) and test (no network needed by the tests)
+        # tests/test_agent.py also runs each skill's tested command block against examples/ and the MCP server over
+        # stdio; the bash steps use the console script installed next to /tmp/venv/bin/python
         run: |
           python -m venv /tmp/venv
-          /tmp/venv/bin/pip install dist/*.whl pytest
+          /tmp/venv/bin/pip install "$(ls dist/*.whl)[mcp]" pytest
           /tmp/venv/bin/python -m pytest -q tests  # src/ layout: imports resolve to the installed wheel
+      - name: Quickstart smoke test from the installed wheel (example swings from the checkout, no network)
+        run: |
+          /tmp/venv/bin/swingpositions doctor --json --offline
+          /tmp/venv/bin/swingpositions quickstart --example --json --out /tmp/qs > /tmp/qs.json
+          /tmp/venv/bin/python -c "import json; d = json.load(open('/tmp/qs.json')); assert d['ok'] and d['n_swings'] == 3, d"
+
+  agents:
+    # the agent layer: Agent Skills discovery, Claude Code plugin and Gemini CLI extension validators
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Agent Skills are discoverable (npx skills add . --list)
+        run: |
+          npx -y skills add . --list | tee /tmp/skills.txt
+          grep -q "Found 2 skills" /tmp/skills.txt
+      - name: Claude Code plugin and marketplace manifests
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate . --strict
+      - name: Gemini CLI extension manifest
+        run: npx -y @google/gemini-cli extensions validate .

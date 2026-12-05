@@ -22,7 +22,10 @@ short-lived token from PyPI over OIDC, so no API token is stored anywhere.
 ## Each release
 
 1. Update the version in both `pyproject.toml` (`version`) and `src/swingpositions/__init__.py`
-   (`__version__`), and add a section to `CHANGELOG.md`.
+   (`__version__`), in the agent manifests (`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`,
+   `.cursor-plugin/plugin.json`, `gemini-extension.json`), and add a section to `CHANGELOG.md`. If an example
+   file changes, update its SHA-256 in `src/swingpositions/examples.py` and set `EXAMPLES_FALLBACK_REF` to the
+   new tag.
 2. Check locally:
 
    ```sh
@@ -41,7 +44,7 @@ short-lived token from PyPI over OIDC, so no API token is stored anywhere.
    git push origin main v0.1.0
    ```
 
-4. The workflow checks that the tag (without the leading `v`) equals both version strings, builds the sdist
+4. The workflow checks that the tag (without the leading `v`) equals both version strings and the manifests', builds the sdist
    and wheel with `python -m build`, runs the tests against the built wheel and the viewer's node tests,
    then waits for approval in the `pypi` environment and uploads with `pypa/gh-action-pypi-publish`.
 5. Create a GitHub release from the tag with the changelog section as notes (optional; the workflow does
