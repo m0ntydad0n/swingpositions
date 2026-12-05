@@ -1,5 +1,7 @@
 # swingpositions
 
+![A golfer at the top of the backswing, seen down the line at golden hour, with a faint trail of the downswing](https://raw.githubusercontent.com/m0ntydad0n/swingpositions/main/docs/images/hero.jpg)
+
 [![ci](https://github.com/m0ntydad0n/swingpositions/actions/workflows/ci.yml/badge.svg)](https://github.com/m0ntydad0n/swingpositions/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/swingpositions)](https://pypi.org/project/swingpositions/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
@@ -30,6 +32,10 @@ swingpositions viewer result.json --video my_swing.mov --out site/ --serve 8000
 ## What P1-P10 are
 
 The P-system splits the swing into ten checkpoints that coaches use to compare positions frame by frame:
+
+![The ten P-positions drawn on one golfer, down-the-line view: P1 address through P10 finish](https://raw.githubusercontent.com/m0ntydad0n/swingpositions/main/docs/images/p-positions.jpg)
+
+<sub>Illustrations were made with an image model, using real swing frames as pose guides, and checked position by position. They are not analyzer output; the viewer screenshots further down are.</sub>
 
 | | position | what it looks like |
 |---|---|---|
