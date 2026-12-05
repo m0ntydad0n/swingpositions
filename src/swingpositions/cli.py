@@ -1,4 +1,4 @@
-"""Command line interface: swingpositions analyze | track | fit | evaluate | model | viewer."""
+"""Command line interface: swingpositions analyze | track | fit | evaluate | model | viewer | coach | baseline."""
 
 from __future__ import annotations
 
@@ -152,6 +152,55 @@ def cmd_model(args):
     return 0
 
 
+def cmd_coach(args):
+    from .coach import coach
+    from .coach.profiles import ProfileError
+
+    try:
+        rep, md = coach(
+            args.results,
+            tracks=args.track,
+            clubs=args.club,
+            coach_path=args.coach,
+            player_path=args.player,
+            baseline_path=args.baseline,
+            label=args.label,
+            viewer_url=args.viewer_url,
+            progress=_err,
+        )
+    except ProfileError as exc:
+        _err(f"error: profile problem\n  {exc}")
+        return 2
+    os.makedirs(args.out, exist_ok=True)
+    rp = os.path.join(args.out, "coach_report.json")
+    with open(rp, "w") as f:
+        json.dump(rep, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    mp = os.path.join(args.out, "READOUT.md")
+    with open(mp, "w") as f:
+        f.write(md)
+    _err(f"wrote {rp} and {mp} (number check OK)")
+    print(rep["headline"])
+    if rep["priority"]:
+        print(f"priority: {rep['priority']} | {rep['priority_reason']}")
+    if not args.baseline:
+        _err("note: no --baseline given, so only research ranges were used (build one with `swingpositions baseline`)")
+    return 0
+
+
+def cmd_baseline(args):
+    from .coach import baseline
+
+    doc = baseline(args.results, tracks=args.track, clubs=args.club, label=args.label, progress=_err)
+    with open(args.out, "w") as f:
+        json.dump(doc, f, indent=1)
+        f.write("\n")
+    _err(f"wrote {args.out}: {doc['n_swings']} swings, {len(doc['bands'])} measurements")
+    if doc["n_swings"] < 10:
+        _err("note: fewer than 10 swings; personal bands are rough (20-50 swings of your normal swing work best)")
+    return 0
+
+
 def cmd_viewer(args):
     from .viewer import build_site, load_reference, serve
 
@@ -196,6 +245,7 @@ def cmd_viewer(args):
             reference_label=args.reference_label,
             ffmpeg=args.ffmpeg,
             width=args.width,
+            coach_report=args.coach_report,
         )
         _err(f"built the viewer in {args.out}: {len(data['swings'])} swings")
     elif args.serve is None:
@@ -280,7 +330,55 @@ def build_parser():
     v.add_argument("--reference-label", default="Reference pick", help="what to call those picks")
     v.add_argument("--ffmpeg", default="auto", help="ffmpeg binary, 'auto' (PATH) or 'none' to copy videos as-is")
     v.add_argument("--width", type=int, default=432, help="clip width in pixels when re-encoding (default 432)")
+    v.add_argument(
+        "--coach-report",
+        metavar="coach_report.json",
+        help="add the Coach tab and knowledge library from `swingpositions coach` (same results, same order)",
+    )
     v.set_defaults(func=cmd_viewer)
+
+    def swing_inputs(p):
+        p.add_argument("results", nargs="+", metavar="RESULT.json", help="result files from `swingpositions analyze`")
+        p.add_argument(
+            "--track",
+            action="append",
+            metavar="NPZ",
+            help="the track for each result, in order (default: <result>.npz next to it, else the video is tracked)",
+        )
+        p.add_argument(
+            "--club",
+            action="append",
+            choices=["driver", "fairway", "iron"],
+            help="club for each swing, in order (default: estimated from the address shaft angle and club length)",
+        )
+        p.add_argument("--label", help='what to call these swings, e.g. "Range, 3 March"')
+
+    c = sub.add_parser(
+        "coach",
+        help="evidence-graded coaching read of analysed swings (report + READOUT.md)",
+        description="Measure the swings, compare them with research ranges (and your own baseline if given), pick at "
+        "most one priority and write coach_report.json and READOUT.md. Coach Brain organises evidence; it does not "
+        "replace a coach. See docs/coach-brain.md.",
+    )
+    swing_inputs(c)
+    c.add_argument("--coach", metavar="coach.json", help="your coach's profile (docs/coach-profile.example.json)")
+    c.add_argument("--player", metavar="player.json", help="your player profile (docs/player-profile.example.json)")
+    c.add_argument("--baseline", metavar="baseline.json", help="your baseline from `swingpositions baseline`")
+    c.add_argument(
+        "--viewer-url", metavar="URL", help="link swings in READOUT.md to this viewer (built with --coach-report)"
+    )
+    c.add_argument("--out", required=True, metavar="DIR", help="output directory")
+    c.set_defaults(func=cmd_coach)
+
+    b = sub.add_parser(
+        "baseline",
+        help="build your personal baseline from your own analysed swings",
+        description="Per-measurement bands (10th/25th/50th/75th/90th percentile, overall and per club) from your own "
+        "swings, for `swingpositions coach --baseline`. Use 20-50 swings of your normal swing.",
+    )
+    swing_inputs(b)
+    b.add_argument("--out", required=True, metavar="baseline.json")
+    b.set_defaults(func=cmd_baseline)
 
     m = sub.add_parser("model", help="manage the MediaPipe pose model (downloaded on first use)")
     m.add_argument("action", choices=["download", "path"])
