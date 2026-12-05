@@ -1,4 +1,4 @@
-"""Command line interface: swingpositions analyze | track | fit | evaluate | model."""
+"""Command line interface: swingpositions analyze | track | fit | evaluate | model | viewer."""
 
 from __future__ import annotations
 
@@ -152,6 +152,60 @@ def cmd_model(args):
     return 0
 
 
+def cmd_viewer(args):
+    from .viewer import build_site, load_reference, serve
+
+    if args.demo and args.results:
+        _err("--demo builds the synthetic demo; give either --demo or result files, not both")
+        return 2
+    if args.demo:
+        from .demo import build_demo
+
+        data = build_demo(args.out, ffmpeg=args.ffmpeg)
+        _err(f"built the demo viewer in {args.out}: {len(data['swings'])} synthetic swings")
+    elif args.results:
+        videos = list(args.video or [])
+        if videos and len(videos) != len(args.results):
+            _err(f"give one --video per result ({len(args.results)} results, {len(videos)} videos)")
+            return 2
+        inputs = []
+        for i, rpath in enumerate(args.results):
+            with open(rpath) as f:
+                doc = json.load(f)
+            if videos:
+                vpath = videos[i]
+            else:
+                name = (doc.get("video") or {}).get("name")
+                vpath = os.path.join(os.path.dirname(os.path.abspath(rpath)), name) if name else None
+                if not vpath or not os.path.isfile(vpath):
+                    _err(f"{rpath}: video not found next to the result; pass --video")
+                    return 2
+            inputs.append((doc, vpath))
+        back = None
+        if args.back_link:
+            href, _, label = args.back_link.partition("=")
+            back = {"href": href, "label": label or "Back"}
+        data = build_site(
+            inputs,
+            args.out,
+            title=args.title,
+            intro=args.intro,
+            back_link=back,
+            accuracy=args.accuracy,
+            reference=load_reference(args.reference) if args.reference else None,
+            reference_label=args.reference_label,
+            ffmpeg=args.ffmpeg,
+            width=args.width,
+        )
+        _err(f"built the viewer in {args.out}: {len(data['swings'])} swings")
+    elif args.serve is None:
+        _err("nothing to do: give result files, --demo, or --serve to preview an existing site")
+        return 2
+    if args.serve is not None:
+        return serve(args.out, args.serve)
+    return 0
+
+
 def build_parser():
     ap = argparse.ArgumentParser(
         prog="swingpositions",
@@ -195,6 +249,38 @@ def build_parser():
     e.add_argument("--out", help="write per-position error rows (JSON) here")
     e.add_argument("-v", "--verbose", action="store_true")
     e.set_defaults(func=cmd_evaluate)
+
+    v = sub.add_parser(
+        "viewer",
+        help="build a static web viewer from analyze results and their videos",
+        description="Build a self-contained static site (index.html, js, css, data.json, media/, stills/) "
+        "for reviewing and correcting positions. See docs/viewer.md.",
+    )
+    v.add_argument("results", nargs="*", metavar="RESULT.json", help="result files from `swingpositions analyze`")
+    v.add_argument(
+        "--video",
+        action="append",
+        metavar="VIDEO",
+        help="the video for each result, in the same order (default: the result's video name next to it)",
+    )
+    v.add_argument("--out", required=True, metavar="DIR", help="output directory for the site")
+    v.add_argument("--serve", type=int, metavar="PORT", help="after building, serve DIR on 127.0.0.1:PORT")
+    v.add_argument("--demo", action="store_true", help="build the synthetic demo (no video needed)")
+    v.add_argument("--title", help='site title (default "Swing positions")')
+    v.add_argument("--intro", help="one line shown under the title")
+    v.add_argument("--back-link", metavar="URL=LABEL", help="optional link back to a parent site, e.g. '../=My site'")
+    v.add_argument(
+        "--accuracy",
+        default="bundled",
+        metavar="bundled|none|ROWS.json",
+        help="accuracy table on the About page: the bundled parameters' figures (default), none, "
+        "or rows written by `swingpositions evaluate --out`",
+    )
+    v.add_argument("--reference", metavar="LABELS.json", help="a person's picks to show next to the analyzer's")
+    v.add_argument("--reference-label", default="Reference pick", help="what to call those picks")
+    v.add_argument("--ffmpeg", default="auto", help="ffmpeg binary, 'auto' (PATH) or 'none' to copy videos as-is")
+    v.add_argument("--width", type=int, default=432, help="clip width in pixels when re-encoding (default 432)")
+    v.set_defaults(func=cmd_viewer)
 
     m = sub.add_parser("model", help="manage the MediaPipe pose model (downloaded on first use)")
     m.add_argument("action", choices=["download", "path"])

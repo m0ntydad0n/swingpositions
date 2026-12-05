@@ -1,0 +1,302 @@
+{
+ "title": "How close it gets",
+ "caption": "Analyzer vs hand-marked positions, leave-one-swing-out (error in frames)",
+ "note": "These figures are for the bundled default parameters. They were measured on 48 swings from one golfer and one camera setup (a phone filming down the line at a driving range; 33 swings in 120 fps slow motion, 15 in real time). Each swing was predicted with parameters fitted on the other 47 only (leave-one-swing-out), so these are out-of-sample numbers.",
+ "caveat": "Read them honestly: one golfer, one camera, one session, and few labels for P1, P9 and P10. Your swing, camera height and light will differ. The finish (P10) is the weakest position because where a swing ends is a judgement call: the analyzer waits for the hands to come to rest. If your own swings look consistently early or late, label a few and refit (swingpositions fit).",
+ "reference_labels": {
+  "golfer": "Golfer's own picks",
+  "assisted": "Assisted picks"
+ },
+ "rows": [
+  {
+   "p": "P1",
+   "reference": "golfer",
+   "capture_fps": 120,
+   "n": 2,
+   "mae": 2.5,
+   "within1": 0.0,
+   "within2": 0.5,
+   "within3": 1.0
+  },
+  {
+   "p": "P1",
+   "reference": "golfer",
+   "capture_fps": 30,
+   "n": 2,
+   "mae": 0.0,
+   "within1": 1.0,
+   "within2": 1.0,
+   "within3": 1.0
+  },
+  {
+   "p": "P2",
+   "reference": "golfer",
+   "capture_fps": 120,
+   "n": 19,
+   "mae": 0.84,
+   "within1": 0.8947,
+   "within2": 1.0,
+   "within3": 1.0
+  },
+  {
+   "p": "P2",
+   "reference": "golfer",
+   "capture_fps": 30,
+   "n": 2,
+   "mae": 0.0,
+   "within1": 1.0,
+   "within2": 1.0,
+   "within3": 1.0
+  },
+  {
+   "p": "P2",
+   "reference": "assisted",
+   "capture_fps": 120,
+   "n": 14,
+   "mae": 3.71,
+   "within1": 0.2857,
+   "within2": 0.4286,
+   "within3": 0.5
+  },
+  {
+   "p": "P3",
+   "reference": "golfer",
+   "capture_fps": 120,
+   "n": 16,
+   "mae": 1.81,
+   "within1": 0.5625,
+   "within2": 0.6875,
+   "within3": 0.875
+  },
+  {
+   "p": "P3",
+   "reference": "golfer",
+   "capture_fps": 30,
+   "n": 2,
+   "mae": 0.0,
+   "within1": 1.0,
+   "within2": 1.0,
+   "within3": 1.0
+  },
+  {
+   "p": "P3",
+   "reference": "assisted",
+   "capture_fps": 120,
+   "n": 17,
+   "mae": 2.41,
+   "within1": 0.4118,
+   "within2": 0.6471,
+   "within3": 0.7647
+  },
+  {
+   "p": "P4",
+   "reference": "golfer",
+   "capture_fps": 120,
+   "n": 14,
+   "mae": 1.43,
+   "within1": 0.5,
+   "within2": 0.9286,
+   "within3": 1.0
+  },
+  {
+   "p": "P4",
+   "reference": "golfer",
+   "capture_fps": 30,
+   "n": 2,
+   "mae": 0.5,
+   "within1": 1.0,
+   "within2": 1.0,
+   "within3": 1.0
+  },
+  {
+   "p": "P4",
+   "reference": "assisted",
+   "capture_fps": 120,
+   "n": 19,
+   "mae": 2.68,
+   "within1": 0.3158,
+   "within2": 0.6316,
+   "within3": 0.7895
+  },
+  {
+   "p": "P5",
+   "reference": "golfer",
+   "capture_fps": 120,
+   "n": 12,
+   "mae": 0.5,
+   "within1": 1.0,
+   "within2": 1.0,
+   "within3": 1.0
+  },
+  {
+   "p": "P5",
+   "reference": "golfer",
+   "capture_fps": 30,
+   "n": 2,
+   "mae": 1.0,
+   "within1": 1.0,
+   "within2": 1.0,
+   "within3": 1.0
+  },
+  {
+   "p": "P5",
+   "reference": "assisted",
+   "capture_fps": 120,
+   "n": 21,
+   "mae": 1.14,
+   "within1": 0.6667,
+   "within2": 0.9048,
+   "within3": 1.0
+  },
+  {
+   "p": "P5",
+   "reference": "assisted",
+   "capture_fps": 30,
+   "n": 1,
+   "mae": 1.0,
+   "within1": 1.0,
+   "within2": 1.0,
+   "within3": 1.0
+  },
+  {
+   "p": "P6",
+   "reference": "golfer",
+   "capture_fps": 120,
+   "n": 10,
+   "mae": 0.2,
+   "within1": 1.0,
+   "within2": 1.0,
+   "within3": 1.0
+  },
+  {
+   "p": "P6",
+   "reference": "golfer",
+   "capture_fps": 30,
+   "n": 4,
+   "mae": 0.0,
+   "within1": 1.0,
+   "within2": 1.0,
+   "within3": 1.0
+  },
+  {
+   "p": "P6",
+   "reference": "assisted",
+   "capture_fps": 120,
+   "n": 4,
+   "mae": 0.75,
+   "within1": 1.0,
+   "within2": 1.0,
+   "within3": 1.0
+  },
+  {
+   "p": "P7",
+   "reference": "golfer",
+   "capture_fps": 120,
+   "n": 9,
+   "mae": 0.33,
+   "within1": 1.0,
+   "within2": 1.0,
+   "within3": 1.0
+  },
+  {
+   "p": "P7",
+   "reference": "golfer",
+   "capture_fps": 30,
+   "n": 4,
+   "mae": 1.0,
+   "within1": 1.0,
+   "within2": 1.0,
+   "within3": 1.0
+  },
+  {
+   "p": "P7",
+   "reference": "assisted",
+   "capture_fps": 120,
+   "n": 24,
+   "mae": 0.75,
+   "within1": 0.9167,
+   "within2": 0.9583,
+   "within3": 1.0
+  },
+  {
+   "p": "P8",
+   "reference": "golfer",
+   "capture_fps": 120,
+   "n": 6,
+   "mae": 1.17,
+   "within1": 0.8333,
+   "within2": 0.8333,
+   "within3": 0.8333
+  },
+  {
+   "p": "P8",
+   "reference": "golfer",
+   "capture_fps": 30,
+   "n": 2,
+   "mae": 0.0,
+   "within1": 1.0,
+   "within2": 1.0,
+   "within3": 1.0
+  },
+  {
+   "p": "P9",
+   "reference": "golfer",
+   "capture_fps": 120,
+   "n": 3,
+   "mae": 2.67,
+   "within1": 0.6667,
+   "within2": 0.6667,
+   "within3": 0.6667
+  },
+  {
+   "p": "P9",
+   "reference": "golfer",
+   "capture_fps": 30,
+   "n": 2,
+   "mae": 0.0,
+   "within1": 1.0,
+   "within2": 1.0,
+   "within3": 1.0
+  },
+  {
+   "p": "P10",
+   "reference": "golfer",
+   "capture_fps": 120,
+   "n": 3,
+   "mae": 16.67,
+   "within1": 0.3333,
+   "within2": 0.3333,
+   "within3": 0.3333
+  },
+  {
+   "p": "P10",
+   "reference": "golfer",
+   "capture_fps": 30,
+   "n": 2,
+   "mae": 6.5,
+   "within1": 0.0,
+   "within2": 0.0,
+   "within3": 0.0
+  },
+  {
+   "p": "P10",
+   "reference": "assisted",
+   "capture_fps": 120,
+   "n": 18,
+   "mae": 11.11,
+   "within1": 0.0556,
+   "within2": 0.2778,
+   "within3": 0.4444
+  },
+  {
+   "p": "P10",
+   "reference": "assisted",
+   "capture_fps": 30,
+   "n": 3,
+   "mae": 6.33,
+   "within1": 0.3333,
+   "within2": 0.3333,
+   "within3": 0.6667
+  }
+ ]
+}
