@@ -150,9 +150,7 @@ def _check_pose(track):
         raise ValueError("track too short to analyse (need at least 10 frames)")
     seen = ~np.isnan(lm[:, 11, 0])
     if seen.mean() < MIN_POSE_COVERAGE:
-        raise ValueError(
-            f"golfer detected in only {seen.mean():.0%} of frames; film the whole body from down the line"
-        )
+        raise ValueError(f"golfer detected in only {seen.mean():.0%} of frames; film the whole body from down the line")
 
 
 def decide_capture_fps(track, capture_fps=None, stored_fps=None):
@@ -403,7 +401,7 @@ def select_swings(F, fps, max_down=60):
     """
     cands = find_swings(F, max_down)
     kept = []
-    for drop, top, low in cands:
+    for _drop, top, low in cands:
         if kept:
             if (low - top) / fps > SWING_MAX_DOWN_S:
                 continue

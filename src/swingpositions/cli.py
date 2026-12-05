@@ -162,9 +162,13 @@ def build_parser():
 
     a = sub.add_parser("analyze", help="find P1-P10 and tempo for every swing in a video")
     a.add_argument("input", help="video file, or a track saved with `swingpositions track` (.npz)")
-    a.add_argument("--capture-fps", type=int, default=None,
-                   help="real capture rate, e.g. 120 or 240 for slow motion, 30/60 for real time "
-                        "(default: inferred from the downswing length)")
+    a.add_argument(
+        "--capture-fps",
+        type=int,
+        default=None,
+        help="real capture rate, e.g. 120 or 240 for slow motion, 30/60 for real time "
+        "(default: inferred from the downswing length)",
+    )
     a.add_argument("--out", help="write the result JSON here (default: stdout)")
     a.add_argument("--stills", metavar="DIR", help="write one JPEG per P-position per swing into DIR")
     a.add_argument("--params", help="parameters JSON from `swingpositions fit` (default: bundled)")

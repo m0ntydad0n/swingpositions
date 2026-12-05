@@ -148,9 +148,7 @@ def track_video(path, model_path=None, crop=None, progress=None):
 
     try:
         for t, f in iter_frames(path):
-            crop_img = cv2.resize(
-                f[Y0:Y1, X0:X1], (int(cw * scale), int(ch * scale)), interpolation=cv2.INTER_AREA
-            )
+            crop_img = cv2.resize(f[Y0:Y1, X0:X1], (int(cw * scale), int(ch * scale)), interpolation=cv2.INTER_AREA)
             r = lmk.detect_for_video(
                 mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(crop_img, cv2.COLOR_BGR2RGB)),
                 int(t * 10),

@@ -70,8 +70,16 @@ def summary(rows):
                     continue
                 a = np.abs(e)
                 out.append(
-                    (p, tier, fps, len(e), float(a.mean()), float(np.mean(a <= 1)), float(np.mean(a <= 2)),
-                     float(np.mean(a <= 3)))
+                    (
+                        p,
+                        tier,
+                        fps,
+                        len(e),
+                        float(a.mean()),
+                        float(np.mean(a <= 1)),
+                        float(np.mean(a <= 2)),
+                        float(np.mean(a <= 3)),
+                    )
                 )
     return out
 
@@ -79,5 +87,7 @@ def summary(rows):
 def format_summary(rows, title="leave-one-swing-out"):
     lines = [f"== {title}", "P    tier         fps    n   MAE  <=1  <=2  <=3   (error in frames at that fps)"]
     for p, tier, fps, n, mae, a1, a2, a3 in summary(rows):
-        lines.append(f"{p:4s} {tier[:12]:12s} {fps:3d} {n:4d} {mae:5.2f} {a1*100:4.0f}% {a2*100:4.0f}% {a3*100:4.0f}%")
+        lines.append(
+            f"{p:4s} {tier[:12]:12s} {fps:3d} {n:4d} {mae:5.2f} {a1 * 100:4.0f}% {a2 * 100:4.0f}% {a3 * 100:4.0f}%"
+        )
     return "\n".join(lines)

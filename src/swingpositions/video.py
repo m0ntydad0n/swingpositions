@@ -13,11 +13,12 @@ lowest point) in stored frames. A real downswing lasts roughly 0.2-0.35 s, so:
 
 * container fps >= 100: the file is a real high-frame-rate file -> capture fps = container fps.
 * downswing < 0.5 s at the container rate (fewer than 15 frames at 30 fps) -> real time.
-* downswing < 48 stored frames -> 120 fps slow motion (0.2-0.4 s real).
+* downswing < 45 stored frames -> 120 fps slow motion (under 0.375 s real at 120 fps).
 * otherwise -> 240 fps slow motion.
 
-60 fps *real-time* footage flattened to 30 fps does not exist in practice, but a genuinely ambiguous clip
-(very slow swing, unusual export) should be run with ``--capture-fps``.
+The 120/240 boundary is ambiguous for very fast or very slow swings (45 frames is a slow 0.37 s downswing
+at 120 fps or a fast 0.19 s one at 240 fps). If you film at 240 fps, pass ``--capture-fps 240``. The same
+applies to any other unusual export: when in doubt, say what the camera recorded.
 """
 
 from __future__ import annotations
@@ -26,7 +27,7 @@ import os
 from dataclasses import dataclass
 
 REALTIME_MAX_DOWNSWING_S = 0.5  # stored-time downswing shorter than this -> real-time footage
-SLOWMO_120_MAX_FRAMES = 48  # downswing in stored frames below this -> 120 fps capture, else 240
+SLOWMO_120_MAX_FRAMES = 45  # downswing in stored frames below this -> 120 fps capture, else 240
 HIGH_FPS_CONTAINER = 100.0  # container fps at or above this is a real high-frame-rate file
 SUPPORTED_SLOWMO = (120, 240)
 
