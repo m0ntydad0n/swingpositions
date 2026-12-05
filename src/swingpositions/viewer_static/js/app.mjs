@@ -8,10 +8,13 @@ import { galleryView } from './views/gallery.mjs';
 import { compareView } from './views/compare.mjs';
 import { tempoView } from './views/tempo.mjs';
 import { aboutView } from './views/about.mjs';
+import { coachView } from './views/coach.mjs';
+import { knowledgeView } from './views/knowledge.mjs';
+import { hasCoach } from './coach-data.mjs';
 
-const VIEWS = { list: listView, swing: swingView, gallery: galleryView, compare: compareView, tempo: tempoView, about: aboutView };
-const NAV_FOR = { list: 'list', swing: 'list', gallery: 'gallery', compare: 'compare', tempo: 'tempo', about: 'about' };
-const TITLES = { list: 'Swings', swing: 'Swing', gallery: 'Gallery', compare: 'Compare', tempo: 'Tempo', about: 'About' };
+const VIEWS = { list: listView, swing: swingView, gallery: galleryView, compare: compareView, tempo: tempoView, about: aboutView, coach: coachView, knowledge: knowledgeView };
+const NAV_FOR = { list: 'list', swing: 'list', gallery: 'gallery', compare: 'compare', tempo: 'tempo', about: 'about', coach: 'coach', knowledge: 'knowledge' };
+const TITLES = { list: 'Swings', swing: 'Swing', gallery: 'Gallery', compare: 'Compare', tempo: 'Tempo', about: 'About', coach: 'Coach', knowledge: 'Knowledge' };
 
 const root = document.getElementById('view');
 let current = null; // { name, view }
@@ -35,8 +38,19 @@ async function boot() {
   const swings = [...data.swings].sort((a, b) => a.n - b.n);
   const byId = new Map(swings.map((s) => [s.id, s]));
   const store = createStore(swings);
+  const cache = new Map();
+  const fetchJson = (path) => {
+    if (!cache.has(path)) {
+      cache.set(path, fetch(path).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+        .catch((e) => { cache.delete(path); throw e; }));
+    }
+    return cache.get(path);
+  };
+  const coach = hasCoach(data);
   ctx = {
-    data, swings, byId, store,
+    data, swings, byId, store, coach,
+    loadCoach() { return coach ? fetchJson(data.coach.report) : Promise.resolve(null); },
+    loadKnowledge() { return coach ? fetchJson(data.coach.knowledge) : Promise.resolve(null); },
     go(route, { replace = false } = {}) {
       const hash = formatRoute(route);
       if (replace) { history.replaceState(null, '', hash); onRoute(); } else if (location.hash !== hash) location.hash = hash; else onRoute();
@@ -44,6 +58,8 @@ async function boot() {
     replaceHash(route) { history.replaceState(null, '', formatRoute(route)); markNav(route); },
   };
   fillHeader(data, swings);
+  // the Coach tab and knowledge library exist only when the site was built with a coach report
+  for (const el of document.querySelectorAll('.nav a[data-nav="coach"], .nav a[data-nav="knowledge"]')) el.hidden = !coach;
   window.addEventListener('hashchange', onRoute);
   document.addEventListener('keydown', (e) => current?.view.keydown?.(e));
   onRoute();
@@ -76,7 +92,7 @@ function markNav(route) {
 function onRoute() {
   const route = parseRoute(location.hash);
   markNav(route);
-  if (route.view === 'notfound') {
+  if (route.view === 'notfound' || ((route.view === 'coach' || route.view === 'knowledge') && !ctx.coach)) {
     unmount();
     document.title = `Not found · ${site}`;
     fill(root, h('section', { class: 'panel narrow' },

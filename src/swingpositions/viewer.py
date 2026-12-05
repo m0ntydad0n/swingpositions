@@ -235,12 +235,15 @@ def build_site(
     ffmpeg="auto",
     width=DEFAULT_WIDTH,
     generated=None,
+    coach_report=None,
 ):
     """Build the static site in out_dir. Returns the data.json document.
 
     inputs: list of (result document or path to it, video path). reference: {swing id: [10 frames]} with
     frames counted in the original video (see load_reference); a swing's id is its video's file name
     without extension, plus "-<swing index>" when the video holds more than one swing.
+    coach_report: optional coach_report.json (or its dict) from `swingpositions coach` on the same results; adds
+    the Coach tab and the knowledge library (data.coach).
     """
     ff = find_ffmpeg(ffmpeg)
     if ff is None:
@@ -400,6 +403,8 @@ def build_site(
     acc = load_accuracy(accuracy)
     if acc:
         data["accuracy"] = acc
+    if coach_report is not None:
+        data["coach"] = write_coach(coach_report, swings, out_dir)
     problems = validate_data(data)
     if problems:
         raise ValueError("data.json would be invalid: " + "; ".join(problems[:5]))
@@ -413,6 +418,42 @@ def build_site(
         json.dump(data, f, indent=1, ensure_ascii=False)
         f.write("\n")
     return data
+
+
+def write_coach(report, swings, out_dir):
+    """Viewer copy of a coach report (frames moved onto the clips) plus the knowledge base -> data.coach."""
+    from .coach.engine import load_kb
+
+    if isinstance(report, (str, os.PathLike)):
+        with open(report) as f:
+            report = json.load(f)
+    if not isinstance(report, dict) or report.get("schema") != "coach-brain/report.v2":
+        raise ValueError("--coach-report: expected coach_report.json from `swingpositions coach`")
+    r = json.loads(json.dumps(report))
+    starts = {s["id"]: s["source"]["clip_start"] for s in swings}
+    unknown = sorted({s["id"] for s in r["swings"]} - set(starts))
+    if unknown:
+        _warn(
+            f"coach report swings not in this site: {', '.join(unknown[:5])} "
+            "(build the viewer from the same results as the report); their links are shown without video"
+        )
+    for f in r["findings"]:
+        f.pop("rules", None)
+        for e in f["evidence"]:
+            if e["swing_id"] in starts:
+                e["viewer_frame"] = e["frame"] - starts[e["swing_id"]]
+    for s in r["swings"]:
+        s.pop("coverage", None)
+        if s["id"] in starts:
+            s["viewer_events"] = {p: fr - starts[s["id"]] for p, fr in s["events"].items()}
+    r.pop("inputs", None)
+    kb = load_kb()
+    kb["sources"]["tpi"].pop("videos", None)
+    os.makedirs(os.path.join(out_dir, "coach"), exist_ok=True)
+    for name, doc in (("report.json", r), ("kb.json", kb)):
+        with open(os.path.join(out_dir, "coach", name), "w") as f:
+            json.dump(doc, f, separators=(",", ":"), ensure_ascii=False)
+    return {"report": "coach/report.json", "knowledge": "coach/kb.json", "headline": r["headline"]}
 
 
 # ---------------------------------------------------------------------------------------------- schema
@@ -435,6 +476,11 @@ def validate_data(data):
             bad.append(str(exc))
     if [x.get("p") for x in data.get("positions", [])] != SHORT:
         bad.append("positions must list P1..P10 in order")
+    coach = data.get("coach")
+    if coach is not None and not (
+        isinstance(coach, dict) and isinstance(coach.get("report"), str) and isinstance(coach.get("knowledge"), str)
+    ):
+        bad.append("coach must be {report, knowledge} paths")
     swings = data.get("swings")
     if not isinstance(swings, list) or not swings:
         return bad + ["swings must be a non-empty list"]

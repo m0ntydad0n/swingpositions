@@ -76,7 +76,8 @@ async function main() {
     ['gallery-phone-390', 390, 844, 2, true, '#/gallery/P7'],
   ];
   const pages = [['list', '#/'], ['swing-P4', `#/swing/${a.id}/P4`], ['gallery-P7', '#/gallery/P7'], ['tempo', '#/tempo'],
-    ['compare', b ? `#/compare/${a.id}/${b.id}/P4` : '#/compare'], ['about', '#/about']];
+    ['compare', b ? `#/compare/${a.id}/${b.id}/P4` : '#/compare'], ['about', '#/about'],
+    ...(data.coach ? [['coach', '#/coach'], ['knowledge', '#/knowledge/early_extension']] : [])];
   const shots = args.sweep
     ? [[390, 844, 2, true], [1024, 768, 1, false], [1440, 900, 1, false]].flatMap(([w, h, d, m]) => pages.map(([n, hash]) => [`${w}-${n}`, w, h, d, m, hash]))
     : readme;

@@ -300,6 +300,8 @@ export function parseRoute(hash) {
   if (view === 'gallery') return { view: 'gallery', p: p(a) || 'P1' };
   if (view === 'tempo') return { view: 'tempo' };
   if (view === 'about') return { view: 'about' };
+  if (view === 'coach') return { view: 'coach' };
+  if (view === 'knowledge') return { view: 'knowledge', id: ID_RE.test(a || '') ? a : null };
   if (view === 'compare') {
     return { view: 'compare', a: ID_RE.test(a || '') ? a : null, b: ID_RE.test(b || '') ? b : null, p: p(parts[3]) || null };
   }
@@ -313,6 +315,8 @@ export function formatRoute(r) {
     case 'gallery': return `#/gallery/${r.p || 'P1'}`;
     case 'tempo': return '#/tempo';
     case 'about': return '#/about';
+    case 'coach': return '#/coach';
+    case 'knowledge': return r.id ? `#/knowledge/${e(r.id)}` : '#/knowledge';
     case 'compare': {
       if (!r.a || !r.b) return '#/compare';
       return `#/compare/${e(r.a)}/${e(r.b)}${r.p ? `/${r.p}` : ''}`;

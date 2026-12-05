@@ -17,6 +17,7 @@ are copied from there, with event frames re-counted from the start of each swing
 | `positions` | list | `[{"p": "P1", "name": "Address"}, ...]`, P1 to P10 in order |
 | `swings` | list | one entry per swing, see below; `n` gives the display order |
 | `accuracy` | object, optional | the About page's accuracy table; omitted with `--accuracy none` |
+| `coach` | object, optional | `{"report": "coach/report.json", "knowledge": "coach/kb.json", "headline": "..."}` with `--coach-report`; shows the Coach and Knowledge tabs. `coach/report.json` is the coach report with `viewer_frame` (frame on the clip) added to each evidence entry and `viewer_events` to each swing (docs/coach-brain.md) |
 
 ### `site`
 
