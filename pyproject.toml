@@ -11,7 +11,7 @@ license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
 authors = [{ name = "John Montgomery", email = "19865096+m0ntydad0n@users.noreply.github.com" }]
-keywords = ["golf", "swing", "p-positions", "pose-estimation", "mediapipe", "tempo", "video-analysis", "viewer", "coaching"]
+keywords = ["golf", "swing", "p-positions", "pose-estimation", "mediapipe", "tempo", "video-analysis", "viewer", "coaching", "mcp", "ai-agents"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -43,8 +43,10 @@ Issues = "https://github.com/m0ntydad0n/swingpositions/issues"
 Changelog = "https://github.com/m0ntydad0n/swingpositions/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
+# optional local MCP server (`swingpositions mcp`): the official Model Context Protocol Python SDK, 1.x or 2.x
+mcp = ["mcp>=1.2"]
 test = ["pytest>=7"]
-dev = ["pytest>=7", "ruff>=0.5", "build>=1"]
+dev = ["pytest>=7", "ruff>=0.5", "build>=1", "mcp>=1.2"]
 
 [project.scripts]
 swingpositions = "swingpositions.cli:main"
@@ -53,7 +55,7 @@ swingpositions = "swingpositions.cli:main"
 packages = ["src/swingpositions"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/swingpositions", "tests", "docs", "scripts", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md", "pyproject.toml"]
+include = ["src/swingpositions", "tests", "docs", "scripts", "skills", "README.md", "AGENTS.md", "llms.txt", "LICENSE", "NOTICE", "CHANGELOG.md", "pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
