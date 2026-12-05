@@ -1,8 +1,8 @@
 # swingpositions for AI agents
 
 Instructions for an AI agent that installs swingpositions for a user and helps them understand their golf swing.
-The installed package prints this guide with `swingpositions guide`. Everything below is checked against the code (`src/swingpositions/cli.py` and the modules it calls). Paths are
-relative to the repository root.
+The installed package prints this guide with `swingpositions guide`. Everything below is checked against the code
+(`src/swingpositions/cli.py` and the modules it calls). Paths are relative to the repository root.
 
 ## What this is
 
