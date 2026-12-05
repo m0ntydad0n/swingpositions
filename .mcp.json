@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "swingpositions": {
+      "command": "swingpositions",
+      "args": [
+        "mcp",
+        "--out-dir",
+        "swingpositions-results"
+      ]
+    }
+  }
+}

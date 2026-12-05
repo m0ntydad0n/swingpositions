@@ -1,0 +1,16 @@
+{
+  "name": "swingpositions",
+  "version": "0.3.0",
+  "description": "Golf swing P1-P10 positions, tempo and an evidence-graded coaching read from down-the-line videos, run locally; skills to onboard, analyze and explain, plus a local MCP server.",
+  "contextFileName": "docs/agent-guide.md",
+  "mcpServers": {
+    "swingpositions": {
+      "command": "swingpositions",
+      "args": [
+        "mcp",
+        "--out-dir",
+        "swingpositions-results"
+      ]
+    }
+  }
+}

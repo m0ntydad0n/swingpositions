@@ -1,0 +1,28 @@
+{
+  "name": "swingpositions",
+  "version": "0.3.0",
+  "description": "Golf swing P1-P10 positions, tempo and an evidence-graded coaching read from down-the-line videos, run locally; skills to onboard, analyze and explain, plus a local MCP server.",
+  "author": {
+    "name": "m0ntydad0n",
+    "email": "19865096+m0ntydad0n@users.noreply.github.com",
+    "url": "https://github.com/m0ntydad0n"
+  },
+  "homepage": "https://github.com/m0ntydad0n/swingpositions",
+  "repository": "https://github.com/m0ntydad0n/swingpositions",
+  "license": "Apache-2.0",
+  "keywords": [
+    "golf",
+    "swing",
+    "p-positions",
+    "tempo",
+    "video-analysis",
+    "coaching",
+    "mcp"
+  ],
+  "network": {
+    "hosts": [
+      "storage.googleapis.com",
+      "raw.githubusercontent.com"
+    ]
+  }
+}

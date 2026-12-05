@@ -1,0 +1,30 @@
+{
+  "name": "swingpositions",
+  "owner": {
+    "name": "m0ntydad0n",
+    "email": "19865096+m0ntydad0n@users.noreply.github.com"
+  },
+  "metadata": {
+    "description": "The swingpositions plugin: golf swing analysis skills and a local MCP server."
+  },
+  "plugins": [
+    {
+      "name": "swingpositions",
+      "source": "./",
+      "description": "Golf swing P1-P10 positions, tempo and an evidence-graded coaching read from down-the-line videos, run locally; skills to onboard, analyze and explain, plus a local MCP server.",
+      "version": "0.3.0",
+      "author": {
+        "name": "m0ntydad0n",
+        "email": "19865096+m0ntydad0n@users.noreply.github.com"
+      },
+      "homepage": "https://github.com/m0ntydad0n/swingpositions",
+      "license": "Apache-2.0",
+      "category": "productivity",
+      "keywords": [
+        "golf",
+        "swing",
+        "video-analysis"
+      ]
+    }
+  ]
+}
