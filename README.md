@@ -3,7 +3,6 @@
 ![A golfer at the top of the backswing, seen down the line at golden hour, with a faint trail of the downswing](https://raw.githubusercontent.com/m0ntydad0n/swingpositions/main/docs/images/hero.jpg)
 
 [![ci](https://github.com/m0ntydad0n/swingpositions/actions/workflows/ci.yml/badge.svg)](https://github.com/m0ntydad0n/swingpositions/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/swingpositions)](https://pypi.org/project/swingpositions/)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 Find the ten golf swing **P-positions** (P1 address to P10 finish) and your **tempo** in a down-the-line
@@ -11,7 +10,7 @@ swing video. Runs locally on your own computer: pose estimation with Google's Me
 built from moving pixels, and readable cues for each position that you can refit to your own swings.
 
 ```sh
-pip install swingpositions
+pip install git+https://github.com/m0ntydad0n/swingpositions
 swingpositions analyze my_swing.mov --out result.json --stills stills/
 ```
 
@@ -106,9 +105,11 @@ The P-system splits the swing into ten checkpoints that coaches use to compare p
 Python 3.10 or newer. MediaPipe and OpenCV are installed as dependencies.
 
 ```sh
-pip install swingpositions
+pip install git+https://github.com/m0ntydad0n/swingpositions
 swingpositions model download     # optional: otherwise the model downloads on first use
 ```
+
+Not on PyPI yet; installing from GitHub gets the same package.
 
 The MediaPipe pose model (about 30 MB) is not part of this package. It is fetched from Google's official
 model storage on first use, checked against a pinned SHA-256 and kept in `~/.cache/swingpositions`
