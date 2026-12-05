@@ -4,14 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "swingpositions"
-version = "0.1.0"
+version = "0.2.0rc1"
 description = "Find the ten golf swing P-positions (P1-P10) and tempo in a down-the-line swing video."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
 authors = [{ name = "John Montgomery", email = "19865096+m0ntydad0n@users.noreply.github.com" }]
-keywords = ["golf", "swing", "p-positions", "pose-estimation", "mediapipe", "tempo", "video-analysis", "viewer"]
+keywords = ["golf", "swing", "p-positions", "pose-estimation", "mediapipe", "tempo", "video-analysis", "viewer", "coaching"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
