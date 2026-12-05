@@ -79,9 +79,27 @@ def _curve(knots, ts, before, after):
     return out
 
 
-def swing_times(tempo=1.0, start=1.0):
-    """Planted event times in seconds for one swing whose takeaway starts at `start`."""
-    return {k: start + v * tempo for k, v in DEFAULT_TIMES.items()}
+def swing_times(tempo=1.0, start=1.0, base=None):
+    """Planted event times in seconds for one swing whose takeaway starts at `start`.
+
+    base: relative event times to use instead of DEFAULT_TIMES (same keys, P1 = 0, increasing).
+    """
+    return {k: start + v * tempo for k, v in (base or DEFAULT_TIMES).items()}
+
+
+def scaled_times(backswing=1.0, downswing=1.0, follow=1.0):
+    """DEFAULT_TIMES with the backswing (P1 to the end of the pause at the top), the downswing (to P7)
+    and the follow-through (to P10) stretched independently, e.g. to vary the tempo ratio."""
+    d = DEFAULT_TIMES
+    out = {}
+    for k, v in d.items():
+        if v <= d["top_end"]:
+            out[k] = v * backswing
+        elif v <= d["P7"]:
+            out[k] = d["top_end"] * backswing + (v - d["top_end"]) * downswing
+        else:
+            out[k] = d["top_end"] * backswing + (d["P7"] - d["top_end"]) * downswing + (v - d["P7"]) * follow
+    return out
 
 
 def synthetic_track(
@@ -98,10 +116,12 @@ def synthetic_track(
     torso_px=150.0,
     size=(1080, 1920),
     params=None,
+    times=None,
 ):
     """Build a track dict (same layout as tracking.track_video) and the planted truth.
 
     swings: list of takeaway start times in seconds (default one swing starting at 1.0 s).
+    times: relative event times for every swing (default DEFAULT_TIMES; see scaled_times).
     Between swings the hands come down slowly from the finish and rest at address again.
     Returns (track, truth) where truth is a list (one per swing) of {P1..P10: fractional frame index}.
     """
@@ -112,7 +132,7 @@ def synthetic_track(
         thr.update(params)
     stored_fps = stored_fps or (30.0 if capture_fps > 60 else float(capture_fps))
     starts = list(swings or [1.0])
-    per = [swing_times(tempo, s) for s in starts]
+    per = [swing_times(tempo, s, times) for s in starts]
     end_default = per[-1]["P10"] + 1.2
     duration = duration or end_default
     T = int(round(duration * capture_fps))
