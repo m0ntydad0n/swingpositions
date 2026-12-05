@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Python 3.10+ with pip. Runs on the user's computer; network only for the one-time pose model download (about 30 MB from Google) and the optional example clips (about 16 MB from GitHub).
 metadata:
   project: https://github.com/m0ntydad0n/swingpositions
-  guide: AGENTS.md
+  guide: docs/agent-guide.md
 ---
 
 # Swing positions: onboard, analyze, explain

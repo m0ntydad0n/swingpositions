@@ -1,0 +1,25 @@
+# swingpositions
+
+> Local Python CLI (`pip install swingpositions`, Python 3.10+) that finds the ten golf swing P-positions (P1 address to P10 finish) and tempo in down-the-line videos of a right-handed golfer, writes an evidence-graded coaching read and builds a static frame-by-frame viewer. Nothing is uploaded; the only network use is a one-time pose model download and the optional example clips.
+
+For agents: run `swingpositions doctor --json`, then `swingpositions quickstart --example --json` (no videos yet) or `swingpositions quickstart VIDEO ... --json`, and explain the JSON with `swingpositions explain P1..P10|tempo|confidence|video-limits`. Exit codes: 0 ok, 1 error, 2 invalid input, 3 no swing found, 4 setup not ready, 5 network failure. Video cannot measure clubface, path in degrees or strike.
+
+## Docs
+
+- [Agent guide](https://raw.githubusercontent.com/m0ntydad0n/swingpositions/main/docs/agent-guide.md): onboarding script, how to explain results, coach profile, privacy, troubleshooting, command reference with JSON shapes, MCP server
+- [README](https://raw.githubusercontent.com/m0ntydad0n/swingpositions/main/README.md): what P1-P10 are, how it works, filming guide, accuracy, limits
+- [Output schema](https://raw.githubusercontent.com/m0ntydad0n/swingpositions/main/docs/output-schema.md): the result JSON written by `swingpositions analyze`
+- [Coach Brain](https://raw.githubusercontent.com/m0ntydad0n/swingpositions/main/docs/coach-brain.md): coaching read, coach and player profiles, baseline
+- [Viewer](https://raw.githubusercontent.com/m0ntydad0n/swingpositions/main/docs/viewer.md): building and serving the review site
+
+## Skills
+
+- [swing-positions](https://raw.githubusercontent.com/m0ntydad0n/swingpositions/main/skills/swing-positions/SKILL.md): onboard, analyze, explain
+- [swing-coach](https://raw.githubusercontent.com/m0ntydad0n/swingpositions/main/skills/swing-coach/SKILL.md): coach profile and readout
+
+## Optional
+
+- [Viewer data format](https://raw.githubusercontent.com/m0ntydad0n/swingpositions/main/docs/viewer-data.md): data.json read by the viewer
+- [Fit to your own swings](https://raw.githubusercontent.com/m0ntydad0n/swingpositions/main/docs/labels.md): labels format, fit and evaluate
+- [Example swings](https://raw.githubusercontent.com/m0ntydad0n/swingpositions/main/examples/README.md): the three example clips and their output
+- [Changelog](https://raw.githubusercontent.com/m0ntydad0n/swingpositions/main/CHANGELOG.md)
