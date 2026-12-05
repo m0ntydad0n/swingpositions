@@ -1,0 +1,31 @@
+{
+  "schema": "coach-brain/player.v1",
+  "player": {
+    "name": "Example Golfer",
+    "handedness": "right",
+    "goal": "Made-up goal: more fairways with the driver."
+  },
+  "launch_monitor": {
+    "device": "Example launch monitor",
+    "source": "Made-up numbers for the documentation",
+    "miss_pattern": "push",
+    "miss_label": "push to the right",
+    "miss_summary": "most long-club misses begin right of the target and stay there",
+    "findings": [
+      "Example: driver path a few degrees in-to-out with the face open to the target.",
+      "Example: irons are straighter than the long clubs."
+    ],
+    "limits": "Example: no launch-monitor numbers paired with these videos."
+  },
+  "video_history": [
+    {
+      "date": "2026-01-01",
+      "note": "Example entry: first filmed session."
+    }
+  ],
+  "earlier_prescriptions": [],
+  "open_questions": [
+    "Example: does the push come from the hips or the hands?"
+  ],
+  "privacy": "Your profile stays on your machine; Coach Brain never uploads anything."
+}

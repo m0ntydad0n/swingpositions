@@ -1,4 +1,9 @@
-"""Command line interface: swingpositions analyze | track | fit | evaluate | model | viewer | coach | baseline."""
+"""Command line interface.
+
+swingpositions doctor | quickstart | analyze | coach | viewer | explain | profile | baseline | track | fit | evaluate |
+model | mcp. Exit codes: see swingpositions.errors (0 ok, 1 error, 2 usage/invalid input, 3 no swing found,
+4 setup not ready, 5 network/download failure).
+"""
 
 from __future__ import annotations
 
@@ -8,6 +13,7 @@ import os
 import sys
 
 from . import __version__
+from .errors import SwingError, classify
 
 
 def _err(msg):
@@ -42,24 +48,35 @@ def _load_input(path, args):
     return tr, video, path
 
 
+def _print_json(doc):
+    print(json.dumps(doc, indent=2, ensure_ascii=False), flush=True)
+
+
 def cmd_analyze(args):
-    from .analyzer import analyze_video_track, load_params
-    from .report import build_result, write_stills
+    from .analyzer import load_params
+    from .report import write_stills
+    from .summary import analyze_input, analyze_summary, capture_fps_warning
     from .tracking import save_track
 
     params = load_params(args.params)
-    track, video, video_path = _load_input(args.input, args)
+    if not args.input.lower().endswith(".npz") and not os.path.exists(args.input):
+        raise FileNotFoundError(args.input)
+    doc, track, video_path = analyze_input(
+        args.input,
+        capture_fps=args.capture_fps,
+        params=params,
+        progress=_err,
+        frame_progress=_progress if args.verbose else None,
+    )
     if args.save_track:
         save_track(track, args.save_track)
         _err(f"wrote track {args.save_track}")
-    fps, source, results = analyze_video_track(track, params, capture_fps=args.capture_fps)
-    doc = build_result(results, fps, source, video=video, track=track)
     text = json.dumps(doc, indent=2, ensure_ascii=False)
     if args.out:
         with open(args.out, "w") as f:
             f.write(text + "\n")
         _err(f"wrote {args.out}")
-    else:
+    elif not args.json:
         print(text)
     for s in doc["swings"]:
         frames = " ".join(f"{e['p']}={e['frame']}" for e in s["events"])
@@ -68,14 +85,23 @@ def cmd_analyze(args):
             f"swing {s['index']} ({doc['capture_fps']} fps, {doc['capture_fps_source']}): {frames} | "
             f"backswing {t['backswing_s']:.2f}s downswing {t['downswing_s']:.2f}s ratio {t['ratio']:.1f}:1"
         )
-    if source == "downswing-length" and doc["stored_fps"] and doc["capture_fps"] != round(doc["stored_fps"]):
-        _err(f"note: treated as {doc['capture_fps']} fps slow motion; pass --capture-fps if that is wrong")
+    warnings = []
+    note = capture_fps_warning(doc)
+    if note:
+        warnings.append(note)
+        _err(f"note: {note}")
     if args.stills:
         if video_path is None:
+            warnings.append("--stills needs the video, not a saved track; skipped")
             _err("--stills needs the video, not a saved track; skipped")
         else:
             paths = write_stills(video_path, doc, track, args.stills)
             _err(f"wrote {len(paths)} stills to {args.stills}")
+    if args.json:
+        summary = analyze_summary(doc, args.input, args.out, warnings)
+        if not args.out:
+            summary["document"] = doc
+        _print_json(summary)
     return 0
 
 
@@ -169,6 +195,8 @@ def cmd_coach(args):
             progress=_err,
         )
     except ProfileError as exc:
+        if args.json:
+            raise
         _err(f"error: profile problem\n  {exc}")
         return 2
     os.makedirs(args.out, exist_ok=True)
@@ -180,11 +208,16 @@ def cmd_coach(args):
     with open(mp, "w") as f:
         f.write(md)
     _err(f"wrote {rp} and {mp} (number check OK)")
+    if not args.baseline:
+        _err("note: no --baseline given, so only research ranges were used (build one with `swingpositions baseline`)")
+    if args.json:
+        from .summary import coach_summary
+
+        _print_json(coach_summary(rep, args.out))
+        return 0
     print(rep["headline"])
     if rep["priority"]:
         print(f"priority: {rep['priority']} | {rep['priority_reason']}")
-    if not args.baseline:
-        _err("note: no --baseline given, so only research ranges were used (build one with `swingpositions baseline`)")
     return 0
 
 
@@ -256,6 +289,116 @@ def cmd_viewer(args):
     return 0
 
 
+def cmd_doctor(args):
+    from . import doctor
+
+    doc = doctor.run(fix=args.fix, offline=args.offline)
+    if args.json:
+        _print_json(doc)
+    else:
+        print(doctor.format_text(doc))
+    return doc["exit_code"]
+
+
+def _open_later(url, delay=0.6):
+    import threading
+    import webbrowser
+
+    threading.Timer(delay, lambda: webbrowser.open(url)).start()
+
+
+def cmd_quickstart(args):
+    from . import quickstart
+    from .viewer import make_server
+
+    summary = quickstart.run(
+        args.videos,
+        example=args.example,
+        coach_profile=args.coach,
+        out=args.out,
+        capture_fps=args.capture_fps,
+        ffmpeg=args.ffmpeg,
+        retrack=args.retrack,
+        progress=_err,
+    )
+    srv = None
+    if summary["viewer"] and (args.serve is not None or args.open):
+        port = args.serve if args.serve is not None else 8000
+        try:
+            srv = make_server(summary["viewer"]["dir"], port)
+        except OSError:
+            if args.serve is not None:
+                raise
+            srv = make_server(summary["viewer"]["dir"], 0)  # 8000 busy: any free port
+        summary["viewer"]["url"] = f"http://127.0.0.1:{srv.server_address[1]}/"
+        quickstart._write_json(os.path.join(summary["out_dir"], "summary.json"), summary)
+    if args.json:
+        _print_json(summary)
+    else:
+        print(quickstart.format_text(summary), flush=True)
+    if srv is not None:
+        url = summary["viewer"]["url"]
+        _err(f"serving the viewer at {url}  (Ctrl+C to stop)")
+        if args.open:
+            _open_later(url)
+        try:
+            srv.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            srv.server_close()
+    return 0
+
+
+def cmd_explain(args):
+    from .explain import explain, format_text
+
+    doc = explain(args.topic)
+    if args.json:
+        _print_json(doc)
+    else:
+        print(format_text(doc))
+    return 0
+
+
+def cmd_profile(args):
+    from importlib import resources
+
+    if args.action == "template":
+        name = f"data/{args.kind}-profile.example.json"
+        print(resources.files("swingpositions").joinpath(name).read_text(), end="")
+        return 0
+    from .coach.engine import load_kb
+    from .coach.profiles import COACH_SCHEMA, PLAYER_SCHEMA, load_coach, load_json, load_player
+
+    if not args.file:
+        raise SwingError(
+            "give the profile file to check", code=2, kind="usage", hint="swingpositions profile validate coach.json"
+        )
+    kb = load_kb()
+    kind = args.kind
+    if kind == "auto":
+        schema = load_json(args.file).get("schema") if isinstance(load_json(args.file), dict) else None
+        kind = "player" if schema == PLAYER_SCHEMA else "coach"
+    if kind == "coach":
+        doc = load_coach(args.file, {f["id"] for f in kb["faults"]})
+        what = f"coach profile ({COACH_SCHEMA}) for {doc['name']}"
+    else:
+        load_player(args.file, set(kb.get("ball_flight_patterns", {})))
+        what = f"player profile ({PLAYER_SCHEMA})"
+    if args.json:
+        _print_json({"schema": "swingpositions/profile-check.v1", "ok": True, "kind": kind, "file": args.file})
+    else:
+        print(f"OK: {args.file} is a valid {what}")
+    return 0
+
+
+def cmd_mcp(args):
+    from .mcp_server import serve_stdio
+
+    return serve_stdio(out_dir=args.out_dir)
+
+
 def build_parser():
     ap = argparse.ArgumentParser(
         prog="swingpositions",
@@ -263,6 +406,79 @@ def build_parser():
     )
     ap.add_argument("--version", action="version", version=f"swingpositions {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
+
+    d = sub.add_parser(
+        "doctor",
+        help="check this machine is ready (Python, MediaPipe, pose model, cache, ffmpeg)",
+        description="Each check reports ok / warn / fail with a one-line fix. Exit 0 when nothing fails, 4 when a "
+        "check fails. Only when the pose model is not cached, one HEAD request checks its download URL "
+        "(--offline skips it).",
+    )
+    d.add_argument("--json", action="store_true", help="machine-readable output")
+    d.add_argument("--fix", action="store_true", help="download the pose model if it is missing or corrupt")
+    d.add_argument("--offline", action="store_true", help="no network at all (skip the model URL check)")
+    d.set_defaults(func=cmd_doctor)
+
+    q = sub.add_parser(
+        "quickstart",
+        help="one command from videos (or --example) to positions, tempo, a coach read and the viewer",
+        description="Analyse every video, write a Coach Brain read, build the viewer and print a summary with next "
+        "steps. Network: the pose model download (once, if missing) and, with --example, the example clips from "
+        "GitHub (once, unless run inside a clone). Works offline with local videos and a cached model.",
+    )
+    q.add_argument("videos", nargs="*", metavar="VIDEO", help="swing videos filmed down the line")
+    q.add_argument("--example", action="store_true", help="use the three example swings from the repository")
+    q.add_argument("--coach", metavar="coach.json", help="your coach's profile (swingpositions profile template coach)")
+    q.add_argument(
+        "--out",
+        default="swingpositions-results",
+        metavar="DIR",
+        help="output folder (default ./swingpositions-results)",
+    )
+    q.add_argument("--capture-fps", type=int, default=None, help="real capture rate for every video (120, 240, 60, 30)")
+    q.add_argument("--serve", type=int, metavar="PORT", help="after building, serve the viewer on 127.0.0.1:PORT")
+    q.add_argument("--open", action="store_true", help="open the viewer in the browser (serves on 8000 if no --serve)")
+    q.add_argument("--ffmpeg", default="auto", help="ffmpeg binary, 'auto' (PATH) or 'none' to copy videos as-is")
+    q.add_argument(
+        "--retrack",
+        action="store_true",
+        help="with --example: run pose estimation on the clips instead of using their saved tracks",
+    )
+    q.add_argument("--json", action="store_true", help="print the JSON summary (for agents) instead of text")
+    q.set_defaults(func=cmd_quickstart)
+
+    x = sub.add_parser("explain", help="plain-language explanation of a position (P1-P10) or a topic")
+    x.add_argument(
+        "topic", nargs="?", help="P1..P10, tempo, confidence, flags, capture-fps, video-limits, filming or coach"
+    )
+    x.add_argument("--json", action="store_true")
+    x.set_defaults(func=cmd_explain)
+
+    pr = sub.add_parser("profile", help="coach/player profile: print a template or validate a file")
+    pr.add_argument("action", choices=["template", "validate"])
+    pr.add_argument("file", nargs="?", help="profile to validate")
+    pr.add_argument(
+        "--kind",
+        choices=["coach", "player", "auto"],
+        default=None,
+        help='template: coach (default) or player; validate: auto-detected from "schema"',
+    )
+    pr.add_argument("--json", action="store_true")
+    pr.set_defaults(func=cmd_profile)
+
+    mc = sub.add_parser(
+        "mcp",
+        help="run the MCP server on stdio (needs `pip install swingpositions[mcp]`)",
+        description="Local Model Context Protocol server for AI agents: doctor, analyze_video, coach, build_viewer, "
+        "explain_position. Outputs are written only under --out-dir.",
+    )
+    mc.add_argument(
+        "--out-dir",
+        default="swingpositions-results",
+        metavar="DIR",
+        help="the only folder the tools write to (default ./swingpositions-results)",
+    )
+    mc.set_defaults(func=cmd_mcp)
 
     a = sub.add_parser("analyze", help="find P1-P10 and tempo for every swing in a video")
     a.add_argument("input", help="video file, or a track saved with `swingpositions track` (.npz)")
@@ -278,6 +494,7 @@ def build_parser():
     a.add_argument("--params", help="parameters JSON from `swingpositions fit` (default: bundled)")
     a.add_argument("--save-track", metavar="NPZ", help="also save the pose/club track for re-analysis or fitting")
     a.add_argument("-v", "--verbose", action="store_true")
+    a.add_argument("--json", action="store_true", help="print a compact JSON summary (for agents) on stdout")
     a.set_defaults(func=cmd_analyze)
 
     t = sub.add_parser("track", help="track pose and club through a video and save it (.npz)")
@@ -368,6 +585,7 @@ def build_parser():
         "--viewer-url", metavar="URL", help="link swings in READOUT.md to this viewer (built with --coach-report)"
     )
     c.add_argument("--out", required=True, metavar="DIR", help="output directory")
+    c.add_argument("--json", action="store_true", help="print a JSON summary (headline, priority, paths) on stdout")
     c.set_defaults(func=cmd_coach)
 
     b = sub.add_parser(
@@ -389,11 +607,24 @@ def build_parser():
 
 def main(argv=None):
     args = build_parser().parse_args(argv)
+    if getattr(args, "cmd", None) == "profile" and args.kind is None:
+        args.kind = "coach" if args.action == "template" else "auto"
     try:
         return args.func(args)
-    except (FileNotFoundError, OSError, ValueError) as exc:
-        _err(f"error: {exc}")
-        return 1
+    except KeyboardInterrupt:
+        return 130
+    except Exception as exc:  # noqa: BLE001 - every failure becomes a message, a hint and a documented exit code
+        if os.environ.get("SWINGPOSITIONS_DEBUG"):
+            raise
+        err = classify(exc)
+        if getattr(args, "json", False):
+            from .summary import error_doc
+
+            _print_json(error_doc(err))
+        _err(f"error: {err.message}")
+        if err.hint:
+            _err(f"hint: {err.hint}")
+        return err.code
 
 
 if __name__ == "__main__":

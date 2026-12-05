@@ -1,0 +1,62 @@
+{
+  "schema": "coach-brain/coach.v1",
+  "name": "Coach Example",
+  "relationship": "Made-up coach for the documentation: weekly lessons since March.",
+  "authority_note": "Coach Example's plan comes first; Coach Brain organises evidence and suggests, Coach Example decides.",
+  "pronouns": {
+    "subject": "she",
+    "object": "her",
+    "possessive": "her"
+  },
+  "focus": [
+    {
+      "id": "hips_back",
+      "text": "Keep the hips back through impact",
+      "short": "'keep the hips back through impact'",
+      "since": "2026-03",
+      "links_to_faults": [
+        {
+          "fault": "early_extension",
+          "weight": 1.0,
+          "note": "the backside staying on its line is exactly that"
+        },
+        {
+          "fault": "loss_of_posture",
+          "weight": 0.7,
+          "note": "holding the forward bend is what keeps the hips back"
+        }
+      ]
+    },
+    {
+      "id": "smooth_transition",
+      "text": "A smooth change of direction at the top",
+      "since": "2026-04",
+      "links_to_faults": [
+        "tempo_rushed"
+      ]
+    }
+  ],
+  "fit_hints": {
+    "stable_tilt": 0.6,
+    "hiking": 0.3
+  },
+  "preferred_drills": [
+    {
+      "name": "Example wall drill",
+      "how": "Made-up drill: backside touching a wall at address, keep it there through impact.",
+      "url": "https://example.com/drills/wall",
+      "fixes": [
+        "early_extension"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "No speed training until the hips stay back",
+      "faults": [
+        "early_extension"
+      ]
+    }
+  ],
+  "notes": "Example only. Copy this file, replace everything with your own coach's focus, and pass it with --coach."
+}
