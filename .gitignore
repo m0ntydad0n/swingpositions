@@ -24,6 +24,7 @@ dist/
 !docs/images/*.png
 !docs/images/*.jpg
 !examples/*.mp4
+!examples/swing-*.npz
 /out/
 /results/
 

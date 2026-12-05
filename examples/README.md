@@ -10,6 +10,12 @@ timeline), at a driving range:
 | `swing-3.mp4` | driver | daytime, different session |
 
 `swing-N.json` is the output of `swingpositions analyze swing-N.mp4` from version 0.1.0, unedited.
+`swing-N.npz` is the pose and club track of the same clip (`swingpositions track swing-N.mp4`), so
+`swingpositions coach` runs on these results without downloading the pose model.
+
+[`coach/`](coach/) is the output of
+`swingpositions coach swing-1.json swing-2.json swing-3.json --label "the example clips" --out coach`: no coach
+profile, no player profile and no baseline, so it compares with research ranges only.
 
 The clips are cropped to the golfer and re-encoded with all metadata removed (no location, device or dates).
 

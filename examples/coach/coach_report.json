@@ -1,0 +1,1700 @@
+{
+ "schema": "coach-brain/report.v2",
+ "engine": "swingpositions-coach/1.0",
+ "inputs": {
+  "kb": "319a25e41a58c4e0",
+  "results": {
+   "swing-1.json": "d14674df4a68afca",
+   "swing-2.json": "2125377a1c23ed48",
+   "swing-3.json": "b8740929855e912e"
+  },
+  "baseline": null,
+  "coach": null,
+  "player": null
+ },
+ "session": {
+  "label": "the example clips",
+  "swings_used": 3,
+  "swings_rejected": 0,
+  "rejected": [],
+  "views": {
+   "down_the_line": 3
+  },
+  "capture": {
+   "slow-motion": 3
+  },
+  "clubs": {
+   "driver": 1,
+   "iron": 2
+  },
+  "club_sources": {
+   "estimated": 3
+  },
+  "tempo": {
+   "backswing_s": {
+    "median": 0.842,
+    "min": 0.833,
+    "max": 0.967,
+    "sd": 0.0747,
+    "cv_pct": 8.5
+   },
+   "downswing_s": {
+    "median": 0.25,
+    "min": 0.242,
+    "max": 0.267,
+    "sd": 0.0127,
+    "cv_pct": 5.0
+   },
+   "ratio": {
+    "median": 3.45,
+    "min": 3.37,
+    "max": 3.62,
+    "sd": 0.1277,
+    "cv_pct": 3.7
+   },
+   "vs_baseline": null,
+   "vs_research": {
+    "backswing_s": {
+     "label": "Pros about 0.7-0.8 s; amateur cases 0.82-0.83 s",
+     "low": 0.7,
+     "high": 0.83,
+     "unit": "s",
+     "where": "above",
+     "sources": [
+      "grober2006_tempo",
+      "grober2010_tempo_torque"
+     ],
+     "note": null
+    },
+    "downswing_s": {
+     "label": "Pros about 0.25-0.31 s; amateur cases 0.39-0.43 s",
+     "low": 0.25,
+     "high": 0.31,
+     "unit": "s",
+     "where": "inside",
+     "sources": [
+      "grober2010_tempo_torque",
+      "bourgain2022_systematic_review"
+     ],
+     "note": "Skill differences in tempo come mostly from a quicker downswing."
+    },
+    "ratio": {
+     "label": "Tour pros 2.5-3.5:1 (mean about 3)",
+     "low": 2.5,
+     "high": 3.5,
+     "unit": ":1",
+     "where": "inside",
+     "sources": [
+      "grober2006_tempo"
+     ],
+     "note": "Amateurs also average about 3 but vary more. A ratio outside the band is not a fault by itself."
+    }
+   }
+  },
+  "is_baseline": false,
+  "provisional": true,
+  "provisional_note": "Only 3 usable swings: everything here is provisional. Nothing from this session counts as a consistent pattern yet.",
+  "face_on_note": "No face-on swing in this session, so sway, slide, reverse spine angle and forward lunge were not checked.",
+  "comparison": "No personal baseline was given, so every number is compared with research ranges only; checks that only compare you with yourself were skipped. Build one with `swingpositions baseline`."
+ },
+ "headline": "3 swings from the example clips: the one thing to work on is early extension (your hips moving toward the ball by impact); your rhythm is working (provisional: too few swings).",
+ "priority": "early_extension",
+ "supporting": null,
+ "priority_reason": "Early extension: flagged on 1 of 3 swings, past the TPI-derived line on 1; confidence high.",
+ "baseline": null,
+ "player_context": {
+  "coach": null,
+  "coach_authority": "No coach profile was given. Coach Brain only organizes evidence; a qualified coach who has seen you swing should decide what to change.",
+  "coach_focus": [],
+  "ball_flight": [],
+  "ball_flight_limits": null,
+  "goal": null
+ },
+ "findings": [
+  {
+   "id": "early_extension",
+   "name": "Early extension",
+   "kind": "fault",
+   "metric": "tailbone_line_P7_T",
+   "primary_metric": "tailbone_line_P7_T",
+   "metric_label": "Tailbone line at impact",
+   "unit": "T",
+   "flagged": 1,
+   "of": 3,
+   "value_median": 0.084,
+   "values": [
+    0.18,
+    -0.002,
+    0.084
+   ],
+   "vs_baseline": null,
+   "vs_research": {
+    "label": "TPI early-extension cases moved 2.3-3 in toward the ball",
+    "low": null,
+    "high": 0.1,
+    "unit": "T",
+    "where": "inside",
+    "sources": [
+     "tpi:Early Extension"
+    ],
+    "note": null
+   },
+   "rules": [
+    {
+     "metric": "tailbone_line_P7_T",
+     "op": ">",
+     "value": 0.1,
+     "threshold_source": "TPI-derived",
+     "note": "TPI tailbone-line test; TPI cases flagged at 2.3-3 in toward the ball; 0.10 T is about 2 in.",
+     "value_spec": 0.1,
+     "metric_verdict": "valid",
+     "usable": true
+    },
+    {
+     "metric": "tailbone_line_P7_T",
+     "op": ">",
+     "value": null,
+     "threshold_source": "personal-baseline",
+     "note": "Further toward the ball than 9 in 10 of the golfer's baseline swings.",
+     "value_spec": "personal_p90",
+     "metric_verdict": "valid",
+     "usable": true,
+     "skipped_because": "needs your own baseline"
+    }
+   ],
+   "confidence": {
+    "level": "high",
+    "score": 0.85,
+    "view_support": "down_the_line",
+    "threshold_sources": [
+     "TPI-derived"
+    ],
+    "metric_verdicts": [
+     "valid"
+    ],
+    "n_swings": 3,
+    "slowmo_share": 1.0,
+    "validity": "Keypoint proxy for the back of the pelvis (no silhouette). Hip keypoints move as the pelvis turns, so read it against the golfer's own baseline first."
+   },
+   "scores": {
+    "size": 0.27,
+    "consistency": 0.2,
+    "confidence": 0.85,
+    "ball_flight": 1.0,
+    "coach_fit": 1.0,
+    "total": 0.0453
+   },
+   "ball_flight": {
+    "link": null,
+    "note": "TPI links it to a block right and a hook left (two-way miss), and to feeling stuck with an open face."
+   },
+   "coach_link": null,
+   "research_flagged": 1,
+   "research_line": {
+    "value": 0.1,
+    "source": "TPI-derived",
+    "note": "TPI tailbone-line test; TPI cases flagged at 2.3-3 in toward the ball; 0.10 T is about 2 in."
+   },
+   "vs_baseline_word": null,
+   "approx_inches": 1.5,
+   "evidence": [
+    {
+     "swing_id": "swing-1",
+     "swing_n": 1,
+     "p": "P7",
+     "frame": 250,
+     "club": "iron",
+     "fired": true,
+     "value": 0.18,
+     "percentile_vs_baseline": null,
+     "baseline_group": null
+    },
+    {
+     "swing_id": "swing-2",
+     "swing_n": 2,
+     "p": "P7",
+     "frame": 280,
+     "club": "iron",
+     "fired": false,
+     "value": -0.002,
+     "percentile_vs_baseline": null,
+     "baseline_group": null
+    },
+    {
+     "swing_id": "swing-3",
+     "swing_n": 3,
+     "p": "P7",
+     "frame": 153,
+     "club": "driver",
+     "fired": false,
+     "value": 0.084,
+     "percentile_vs_baseline": null,
+     "baseline_group": null
+    }
+   ],
+   "sources": [
+    {
+     "id": "chu2010_predictors",
+     "type": "paper",
+     "claim": "Hold your forward bend from the top through impact, keep the wrist set until late, then release fast, shift onto the lead foot early, and let the trunk tilt away from the target into impact. Late upward body movement isn't necessarily a fault; losing forward tilt is.",
+     "url": "https://doi.org/10.1080/02640414.2010.507249"
+    },
+    {
+     "id": "yamamoto2023_single_camera_dtl",
+     "type": "paper",
+     "claim": "Coach stable forward tilt (low variability from P1 to P7) rather than a target angle. Treat the club loop as a style descriptor unless the ball flight suggests a matching path problem.",
+     "url": "https://doi.org/10.3389/fspor.2023.1272038"
+    },
+    {
+     "id": "tpi:Early Extension",
+     "type": "tpi",
+     "claim": "The pelvis moves toward the ball (toward the target line) during the swing, usually in the downswing. The body invades the space the hands need, the torso rises, and the golfer feels stuck.",
+     "url": "https://www.mytpi.com/improve-my-game/swing-characteristics/early-extension"
+    },
+    {
+     "id": "coaches:early_extension",
+     "type": "coach",
+     "claim": "Targeted by Chris Como, Chuck Quinton - Rotary Swing (Tour Method), George Gankas, Martin Chuck - Tour Striker, Monte Scheinblum. Between P4 and P7 the pelvis/buttocks move toward the ball off the address 'butt line', the spine angle straightens, and the head rises.",
+     "url": "https://golf.com/instruction/chair-drill-cure-early-extension-chris-como"
+    }
+   ],
+   "drills": [
+    {
+     "name": "Chair drill",
+     "how": "Arms crossed, knees within an inch of a chair seat facing you; turn back and through without touching it. Progression: start 4-5 inches away, let the knees move closer in the downswing, then stand up and away through impact.",
+     "source": "Chris Como",
+     "source_type": "coach",
+     "url": "https://golf.com/instruction/chair-drill-cure-early-extension-chris-como",
+     "kind": "swing"
+    },
+    {
+     "name": "Wall butt drill",
+     "how": "Stand with the glutes an inch from a wall. Turn back until the trail glute touches; start down by letting the lead glute move back to the wall while the trail glute stays, then push off the lead leg.",
+     "source": "TPI",
+     "source_type": "tpi",
+     "url": "https://www.youtube.com/watch?v=p8eZMeluI6U",
+     "kind": "swing"
+    },
+    {
+     "name": "Pull-from-the-lead-side hip clear",
+     "how": "In posture, rehearse the downswing by shifting to the lead side and using the lead hip, leg and oblique to pull the hip back and open, instead of driving the trail leg into the ball. Check the spine angle holds.",
+     "source": "Chuck Quinton - Rotary Swing (Tour Method)",
+     "source_type": "coach",
+     "url": "https://www.rotaryswing.com/golf-lessons-blog/how-to-stop-losing-your-posture-in-the-golf-swing",
+     "kind": "swing"
+    }
+   ],
+   "disagreements": [
+    {
+     "topic": "Is early extension a fault or a symptom?",
+     "how_to_handle": "Trace back first. If P4/P5 show a steep or stuck delivery, fix that (it may remove the extension). If posture is the cause (deep knee flex, butt-out set), change P1. Only drill the pelvis directly (chair) when upstream positions are clean."
+    },
+    {
+     "topic": "Downswing engine: push off the trail side vs pull with the lead side",
+     "how_to_handle": "Choose by fault: if DTL shows early extension (pelvis toward the ball), favour pull/lead-side cues (Rotary, Como chair). If the golfer hangs back or slides, a trail-side push-off feel (Foley) is appropriate."
+    }
+   ],
+   "do_not_conclude": [
+    "X-factor degrees, pelvis/torso rotation degrees, or kinematic-sequence order and speeds",
+    "Injury risk or diagnosis",
+    "Absolute norm comparisons"
+   ],
+   "trace_upstream": "Check P4-P6 first: a steep or stuck delivery can cause it, and TPI warns not to remove a shallowing move without giving a new one.",
+   "screens": [
+    "Overhead Deep Squat Test",
+    "Toe Touch Test",
+    "Lower Quarter Rotation Test"
+   ],
+   "status": "priority",
+   "upstream": [],
+   "upstream_check": "Upstream P4-P6 checks are clean, so working on it directly is reasonable.",
+   "provisional": true
+  },
+  {
+   "id": "stable_tilt",
+   "name": "Forward tilt held from the top to impact",
+   "kind": "strength",
+   "metric": "tilt_change_P4_P7_deg",
+   "primary_metric": "tilt_change_P4_P7_deg",
+   "metric_label": "Tilt change top to impact",
+   "unit": "deg",
+   "flagged": 3,
+   "of": 3,
+   "value_median": 3.0,
+   "values": [
+    1.9,
+    4.6,
+    3.0
+   ],
+   "vs_baseline": null,
+   "vs_research": {
+    "label": "Forward tilt nearly constant from top to impact (3D, 308 golfers: 22.0 to 22.6 deg)",
+    "low": -5,
+    "high": 5,
+    "unit": "deg",
+    "where": "inside",
+    "sources": [
+     "chu2010_predictors"
+    ],
+    "note": "3D trunk tilt, not the same angle as our 2D ear-hip line; used as direction, not as a target."
+   },
+   "rules": [
+    {
+     "metric": "tilt_change_P4_P7_deg",
+     "op": "<=",
+     "value": null,
+     "threshold_source": "personal-baseline",
+     "note": "At or better than the golfer's baseline median.",
+     "value_spec": "personal_median",
+     "metric_verdict": "valid",
+     "usable": true,
+     "skipped_because": "needs your own baseline"
+    },
+    {
+     "metric": "tilt_change_P4_P7_deg",
+     "op": "<=",
+     "value": 5.0,
+     "threshold_source": "paper",
+     "note": "Chu 2010: in 308 golfers forward tilt changed only about 1-2 deg from the top to impact.",
+     "value_spec": 5.0,
+     "metric_verdict": "valid",
+     "usable": true
+    }
+   ],
+   "confidence": {
+    "level": "high",
+    "score": 0.9,
+    "view_support": "down_the_line",
+    "threshold_sources": [
+     "paper"
+    ],
+    "metric_verdicts": [
+     "valid"
+    ],
+    "n_swings": 3,
+    "slowmo_share": 1.0,
+    "validity": "Change within a swing; good from DTL."
+   },
+   "scores": {
+    "size": 0.8,
+    "consistency": 0.6,
+    "confidence": 0.9,
+    "ball_flight": 1.0,
+    "coach_fit": 1.0,
+    "total": 0.432
+   },
+   "ball_flight": {
+    "link": null,
+    "note": ""
+   },
+   "coach_link": null,
+   "research_flagged": 3,
+   "research_line": {
+    "value": 5.0,
+    "source": "paper",
+    "note": "Chu 2010: in 308 golfers forward tilt changed only about 1-2 deg from the top to impact."
+   },
+   "vs_baseline_word": null,
+   "approx_inches": null,
+   "evidence": [
+    {
+     "swing_id": "swing-1",
+     "swing_n": 1,
+     "p": "P7",
+     "frame": 250,
+     "club": "iron",
+     "fired": true,
+     "value": 1.9,
+     "percentile_vs_baseline": null,
+     "baseline_group": null
+    },
+    {
+     "swing_id": "swing-2",
+     "swing_n": 2,
+     "p": "P7",
+     "frame": 280,
+     "club": "iron",
+     "fired": true,
+     "value": 4.6,
+     "percentile_vs_baseline": null,
+     "baseline_group": null
+    },
+    {
+     "swing_id": "swing-3",
+     "swing_n": 3,
+     "p": "P7",
+     "frame": 153,
+     "club": "driver",
+     "fired": true,
+     "value": 3.0,
+     "percentile_vs_baseline": null,
+     "baseline_group": null
+    }
+   ],
+   "sources": [
+    {
+     "id": "chu2010_predictors",
+     "type": "paper",
+     "claim": "Hold your forward bend from the top through impact, keep the wrist set until late, then release fast, shift onto the lead foot early, and let the trunk tilt away from the target into impact. Late upward body movement isn't necessarily a fault; losing forward tilt is.",
+     "url": "https://doi.org/10.1080/02640414.2010.507249"
+    },
+    {
+     "id": "yamamoto2023_single_camera_dtl",
+     "type": "paper",
+     "claim": "Coach stable forward tilt (low variability from P1 to P7) rather than a target angle. Treat the club loop as a style descriptor unless the ball flight suggests a matching path problem.",
+     "url": "https://doi.org/10.3389/fspor.2023.1272038"
+    }
+   ],
+   "drills": [],
+   "disagreements": [],
+   "do_not_conclude": [
+    "Absolute norm comparisons"
+   ],
+   "trace_upstream": "",
+   "screens": [],
+   "status": "strength",
+   "provisional": true
+  },
+  {
+   "id": "tempo_rhythm",
+   "name": "Unhurried backswing with a quick downswing",
+   "kind": "strength",
+   "metric": "downswing_s",
+   "primary_metric": "downswing_s",
+   "metric_label": "Downswing time",
+   "unit": "s",
+   "flagged": 3,
+   "of": 3,
+   "value_median": 0.25,
+   "values": [
+    0.25,
+    0.267,
+    0.242
+   ],
+   "vs_baseline": null,
+   "vs_research": {
+    "label": "Pros about 0.25-0.31 s; amateur cases 0.39-0.43 s",
+    "low": 0.25,
+    "high": 0.31,
+    "unit": "s",
+    "where": "inside",
+    "sources": [
+     "grober2010_tempo_torque",
+     "bourgain2022_systematic_review"
+    ],
+    "note": "Skill differences in tempo come mostly from a quicker downswing."
+   },
+   "rules": [
+    {
+     "metric": "downswing_s",
+     "op": "<=",
+     "value": 0.31,
+     "threshold_source": "paper",
+     "note": "Pros take about 0.25-0.31 s from top to impact (Grober 2010; Bourgain 2022).",
+     "value_spec": 0.31,
+     "metric_verdict": "valid",
+     "usable": true
+    },
+    {
+     "metric": "ratio",
+     "op": ">=",
+     "value": 2.5,
+     "threshold_source": "paper",
+     "note": "Pros range 2.5-3.5:1 (Grober 2006).",
+     "value_spec": 2.5,
+     "metric_verdict": "valid",
+     "usable": true
+    }
+   ],
+   "confidence": {
+    "level": "high",
+    "score": 0.9,
+    "view_support": "any",
+    "threshold_sources": [
+     "paper"
+    ],
+    "metric_verdicts": [
+     "valid"
+    ],
+    "n_swings": 3,
+    "slowmo_share": 1.0,
+    "validity": "Timing from frames; high at 120 fps."
+   },
+   "scores": {
+    "size": 0.8,
+    "consistency": 0.6,
+    "confidence": 0.9,
+    "ball_flight": 1.0,
+    "coach_fit": 1.0,
+    "total": 0.432
+   },
+   "ball_flight": {
+    "link": null,
+    "note": ""
+   },
+   "coach_link": null,
+   "research_flagged": 3,
+   "research_line": {
+    "value": 0.31,
+    "source": "paper",
+    "note": "Pros take about 0.25-0.31 s from top to impact (Grober 2010; Bourgain 2022)."
+   },
+   "vs_baseline_word": null,
+   "approx_inches": null,
+   "evidence": [
+    {
+     "swing_id": "swing-1",
+     "swing_n": 1,
+     "p": "P4",
+     "frame": 220,
+     "club": "iron",
+     "fired": true,
+     "value": 0.25,
+     "percentile_vs_baseline": null,
+     "baseline_group": null
+    },
+    {
+     "swing_id": "swing-2",
+     "swing_n": 2,
+     "p": "P4",
+     "frame": 248,
+     "club": "iron",
+     "fired": true,
+     "value": 0.267,
+     "percentile_vs_baseline": null,
+     "baseline_group": null
+    },
+    {
+     "swing_id": "swing-3",
+     "swing_n": 3,
+     "p": "P4",
+     "frame": 124,
+     "club": "driver",
+     "fired": true,
+     "value": 0.242,
+     "percentile_vs_baseline": null,
+     "baseline_group": null
+    }
+   ],
+   "sources": [
+    {
+     "id": "grober2006_tempo",
+     "type": "paper",
+     "claim": "Coach the ratio and its repeatability before absolute speed. Report ratio and absolute times together: a 3:1 ratio at 1.2 s/0.4 s is a different swing from 3:1 at 0.75 s/0.25 s.",
+     "url": "https://arxiv.org/abs/physics/0611291"
+    },
+    {
+     "id": "grober2010_tempo_torque",
+     "type": "paper",
+     "claim": "Separating skill levels by tempo mostly comes down to a quicker downswing. A very short, erratic downswing (collegiate case) is not automatically better.",
+     "url": "https://arxiv.org/abs/1001.1137"
+    },
+    {
+     "id": "bourgain2022_systematic_review",
+     "type": "paper",
+     "claim": "Many popular golf 'numbers' depend on definition. Coach Brain should express metrics relative to the golfer's own baseline and state its definition every time.",
+     "url": "https://doi.org/10.3390/sports10060091"
+    },
+    {
+     "id": "coaches:rushed_transition",
+     "type": "coach",
+     "claim": "Targeted by Monte Scheinblum, Sean Foley. A short or absent pause at the top, the downswing starting before the backswing finishes, and a backswing:downswing time ratio well below the golfer's own baseline.",
+     "url": "https://golfdigest.com/story/sean-foley-transition"
+    }
+   ],
+   "drills": [],
+   "disagreements": [],
+   "do_not_conclude": [
+    "Clubhead or ball speed, distance, or carry",
+    "Absolute norm comparisons"
+   ],
+   "trace_upstream": "",
+   "screens": [],
+   "status": "strength",
+   "provisional": true
+  },
+  {
+   "id": "flat_shoulder_plane",
+   "name": "Flat shoulder turn",
+   "kind": "fault",
+   "metric": "flat_shoulder_P4_T",
+   "primary_metric": "flat_shoulder_P4_T",
+   "metric_label": "Lead shoulder vs spine line at the top",
+   "unit": "T",
+   "flagged": 0,
+   "of": 3,
+   "value_median": -0.187,
+   "values": [
+    -0.291,
+    -0.18,
+    -0.187
+   ],
+   "vs_baseline": null,
+   "vs_research": {
+    "label": "TPI: lead shoulder stays on or below the line parallel to the address spine",
+    "low": null,
+    "high": 0.05,
+    "unit": "T",
+    "where": "inside",
+    "sources": [
+     "tpi:Flat Shoulder Plane"
+    ],
+    "note": null
+   },
+   "rules": [
+    {
+     "metric": "flat_shoulder_P4_T",
+     "op": ">",
+     "value": 0.05,
+     "threshold_source": "TPI",
+     "note": "TPI line test: lead shoulder above a line parallel to the address spine; 0.05 T noise margin is reasoned.",
+     "value_spec": 0.05,
+     "metric_verdict": "valid",
+     "usable": true
+    },
+    {
+     "metric": "flat_shoulder_P4_T",
+     "op": ">",
+     "value": null,
+     "threshold_source": "personal-baseline",
+     "note": "Higher than 9 in 10 of the golfer's baseline tops.",
+     "value_spec": "personal_p90",
+     "metric_verdict": "valid",
+     "usable": true,
+     "skipped_because": "needs your own baseline"
+    }
+   ],
+   "confidence": {
+    "level": "high",
+    "score": 0.9,
+    "view_support": "down_the_line",
+    "threshold_sources": [
+     "TPI"
+    ],
+    "metric_verdicts": [
+     "valid"
+    ],
+    "n_swings": 3,
+    "slowmo_share": 1.0,
+    "validity": "Uses shoulder keypoints at the top, when the lead shoulder is partly hidden. Moderate."
+   },
+   "scores": {
+    "size": 0.0,
+    "consistency": 0.0,
+    "confidence": 0.9,
+    "ball_flight": 1.0,
+    "coach_fit": 1.0,
+    "total": 0.0
+   },
+   "ball_flight": {
+    "link": null,
+    "note": "TPI: inconsistent striking and lost power; reasoned: the club gets behind, so blocks or hooks."
+   },
+   "coach_link": null,
+   "research_flagged": 0,
+   "research_line": {
+    "value": 0.05,
+    "source": "TPI",
+    "note": "TPI line test: lead shoulder above a line parallel to the address spine; 0.05 T noise margin is reasoned."
+   },
+   "vs_baseline_word": null,
+   "approx_inches": -3.5,
+   "evidence": [
+    {
+     "swing_id": "swing-1",
+     "swing_n": 1,
+     "p": "P4",
+     "frame": 220,
+     "club": "iron",
+     "fired": false,
+     "value": -0.291,
+     "percentile_vs_baseline": null,
+     "baseline_group": null
+    },
+    {
+     "swing_id": "swing-2",
+     "swing_n": 2,
+     "p": "P4",
+     "frame": 248,
+     "club": "iron",
+     "fired": false,
+     "value": -0.18,
+     "percentile_vs_baseline": null,
+     "baseline_group": null
+    },
+    {
+     "swing_id": "swing-3",
+     "swing_n": 3,
+     "p": "P4",
+     "frame": 124,
+     "club": "driver",
+     "fired": false,
+     "value": -0.187,
+     "percentile_vs_baseline": null,
+     "baseline_group": null
+    }
+   ],
+   "sources": [
+    {
+     "id": "yamamoto2023_single_camera_dtl",
+     "type": "paper",
+     "claim": "Coach stable forward tilt (low variability from P1 to P7) rather than a target angle. Treat the club loop as a style descriptor unless the ball flight suggests a matching path problem.",
+     "url": "https://doi.org/10.3389/fspor.2023.1272038"
+    },
+    {
+     "id": "tpi:Flat Shoulder Plane",
+     "type": "tpi",
+     "claim": "In the backswing the shoulders turn on a more horizontal plane than the spine angle set at address (often with standing up). The club gets out of position and the downswing needs body or hand compensations to square the face.",
+     "url": "https://www.mytpi.com/improve-my-game/swing-characteristics/flat-shoulder-plane"
+    },
+    {
+     "id": "coaches:false_turn",
+     "type": "coach",
+     "claim": "Targeted by Monte Scheinblum. At P4 the lead shoulder has risen or tilted toward the target rather than staying down; the apparent turn is a tilt.",
+     "url": "https://rebelliongolf.com/the-no-turn-cast-drill/"
+    }
+   ],
+   "drills": [
+    {
+     "name": "Sweep the Dust",
+     "how": "Feel the lead shoulder working down toward the ball in the backswing to keep the turn on the spine tilt.",
+     "source": "TPI",
+     "source_type": "tpi",
+     "url": "https://www.mytpi.com/improve-my-game/swing-characteristics/flat-shoulder-plane",
+     "kind": "swing"
+    },
+    {
+     "name": "Lead Hip High, Lead Shoulder Low",
+     "how": "Swing feel: keep the lower body stable while the lead shoulder turns down and across.",
+     "source": "TPI",
+     "source_type": "tpi",
+     "url": "https://www.mytpi.com/improve-my-game/swing-characteristics/flat-shoulder-plane",
+     "kind": "swing"
+    }
+   ],
+   "disagreements": [
+    {
+     "topic": "How much hip turn in the backswing",
+     "how_to_handle": "Set the hip-turn target by mobility and age, not doctrine. If the golfer is stiff, sways, or the arms overrun, prescribe more hip freedom (Harmon/Rotary). If they over-rotate and lose structure, use McLean's trail-knee governor and Cowen's turn-to-resistance."
+    }
+   ],
+   "do_not_conclude": [
+    "X-factor degrees, pelvis/torso rotation degrees, or kinematic-sequence order and speeds"
+   ],
+   "trace_upstream": "",
+   "screens": [
+    "Seated Trunk Rotation Test",
+    "Reach, Roll and Lift Test",
+    "Lat Test"
+   ],
+   "status": "clear",
+   "provisional": false
+  },
+  {
+   "id": "hiking",
+   "name": "Trail hip rising in transition (hiking)",
+   "kind": "fault",
+   "metric": "trail_hip_rise_P4_P6_T",
+   "primary_metric": "trail_hip_rise_P4_P6_T",
+   "metric_label": "Trail hip rise, top to P6",
+   "unit": "T",
+   "flagged": 0,
+   "of": 3,
+   "value_median": -0.017,
+   "values": [
+    0.0,
+    -0.033,
+    -0.017
+   ],
+   "vs_baseline": null,
+   "vs_research": {
+    "label": "TPI: trail hip stays level or works down from the top",
+    "low": null,
+    "high": 0.05,
+    "unit": "T",
+    "where": "inside",
+    "sources": [
+     "tpi:Hiking"
+    ],
+    "note": null
+   },
+   "rules": [
+    {
+     "metric": "trail_hip_rise_P4_P6_T",
+     "op": ">",
+     "value": 0.05,
+     "threshold_source": "TPI",
+     "note": "TPI 'dot on the trail hip': it should stay level or work down; 0.05 T margin is reasoned.",
+     "value_spec": 0.05,
+     "metric_verdict": "valid",
+     "usable": true
+    }
+   ],
+   "confidence": {
+    "level": "high",
+    "score": 0.9,
+    "view_support": "down_the_line",
+    "threshold_sources": [
+     "TPI"
+    ],
+    "metric_verdicts": [
+     "valid"
+    ],
+    "n_swings": 3,
+    "slowmo_share": 1.0,
+    "validity": "Trail hip is nearest the camera in DTL and tracks well."
+   },
+   "scores": {
+    "size": 0.0,
+    "consistency": 0.0,
+    "confidence": 0.9,
+    "ball_flight": 1.0,
+    "coach_fit": 1.0,
+    "total": 0.0
+   },
+   "ball_flight": {
+    "link": null,
+    "note": "TPI: steep, out-to-in delivery and less room to the ball."
+   },
+   "coach_link": null,
+   "research_flagged": 0,
+   "research_line": {
+    "value": 0.05,
+    "source": "TPI",
+    "note": "TPI 'dot on the trail hip': it should stay level or work down; 0.05 T margin is reasoned."
+   },
+   "vs_baseline_word": null,
+   "approx_inches": -0.5,
+   "evidence": [
+    {
+     "swing_id": "swing-1",
+     "swing_n": 1,
+     "p": "P6",
+     "frame": 245,
+     "club": "iron",
+     "fired": false,
+     "value": 0.0,
+     "percentile_vs_baseline": null,
+     "baseline_group": null
+    },
+    {
+     "swing_id": "swing-2",
+     "swing_n": 2,
+     "p": "P6",
+     "frame": 275,
+     "club": "iron",
+     "fired": false,
+     "value": -0.033,
+     "percentile_vs_baseline": null,
+     "baseline_group": null
+    },
+    {
+     "swing_id": "swing-3",
+     "swing_n": 3,
+     "p": "P6",
+     "frame": 149,
+     "club": "driver",
+     "fired": false,
+     "value": -0.017,
+     "percentile_vs_baseline": null,
+     "baseline_group": null
+    }
+   ],
+   "sources": [
+    {
+     "id": "tpi:Hiking",
+     "type": "tpi",
+     "claim": "In transition the trail hip stays high or rises further and the pelvis moves toward the ball instead of shifting laterally and lowering. TPI calls it a vertical cousin of Early Extension; it reduces the space to the ball and often forces side bend to shallow.",
+     "url": "https://www.youtube.com/watch?v=Ot1TMyyRlCI"
+    }
+   ],
+   "drills": [
+    {
+     "name": "Lateral shift first",
+     "how": "Start the downswing with a small lateral shift toward the target before rotating or pushing up, so the trail hip lowers.",
+     "source": "TPI",
+     "source_type": "tpi",
+     "url": "https://www.youtube.com/watch?v=BT_FQfPYxuA",
+     "kind": "swing"
+    },
+    {
+     "name": "Hip-dot feedback",
+     "how": "Put a dot/sticker on the trail hip; from the top, keep it level or let it drop as you start down - never launch it up.",
+     "source": "TPI",
+     "source_type": "tpi",
+     "url": "https://www.youtube.com/watch?v=Ot1TMyyRlCI",
+     "kind": "swing"
+    }
+   ],
+   "disagreements": [],
+   "do_not_conclude": [
+    "Ground forces, pressure percentages, or 'weight on lead foot'",
+    "Injury risk or diagnosis"
+   ],
+   "trace_upstream": "",
+   "screens": [
+    "Lower Quarter Rotation Test",
+    "Pelvic Tilt Test",
+    "Torso Rotation Test"
+   ],
+   "status": "clear",
+   "provisional": false
+  },
+  {
+   "id": "loss_of_posture",
+   "name": "Losing forward tilt (standing up)",
+   "kind": "fault",
+   "metric": "tilt_change_P4_P7_deg",
+   "primary_metric": "tilt_change_P4_P7_deg",
+   "metric_label": "Tilt change top to impact",
+   "unit": "deg",
+   "flagged": 0,
+   "of": 3,
+   "value_median": 3.0,
+   "values": [
+    1.9,
+    4.6,
+    3.0
+   ],
+   "vs_baseline": null,
+   "vs_research": {
+    "label": "Forward tilt nearly constant from top to impact (3D, 308 golfers: 22.0 to 22.6 deg)",
+    "low": -5,
+    "high": 5,
+    "unit": "deg",
+    "where": "inside",
+    "sources": [
+     "chu2010_predictors"
+    ],
+    "note": "3D trunk tilt, not the same angle as our 2D ear-hip line; used as direction, not as a target."
+   },
+   "rules": [
+    {
+     "metric": "tilt_change_P4_P7_deg",
+     "op": ">",
+     "value": null,
+     "threshold_source": "personal-baseline",
+     "note": "More upright from the top to impact than 9 in 10 of the golfer's baseline swings.",
+     "value_spec": "personal_p90",
+     "metric_verdict": "valid",
+     "usable": true,
+     "skipped_because": "needs your own baseline"
+    },
+    {
+     "metric": "tilt_change_P7_deg",
+     "op": ">",
+     "value": 10.0,
+     "threshold_source": "reasoned",
+     "note": "TPI flags a 10 deg trunk change; Chu 2010 found tilt barely changes top to impact in 308 golfers.",
+     "value_spec": 10.0,
+     "metric_verdict": "valid",
+     "usable": true
+    },
+    {
+     "metric": "tilt_change_P4_deg",
+     "op": ">",
+     "value": null,
+     "threshold_source": "personal-baseline",
+     "note": "More upright at the top than 9 in 10 of the golfer's baseline swings (standing up going back).",
+     "value_spec": "personal_p90",
+     "metric_verdict": "valid",
+     "usable": true,
+     "skipped_because": "needs your own baseline"
+    }
+   ],
+   "confidence": {
+    "level": "low",
+    "score": 0.5,
+    "view_support": "down_the_line",
+    "threshold_sources": [
+     "reasoned"
+    ],
+    "metric_verdicts": [
+     "valid"
+    ],
+    "n_swings": 3,
+    "slowmo_share": 1.0,
+    "validity": "Forward tilt is a sagittal-plane angle, which DTL sees best. Absolute angles depend on camera height; changes within a swing are the reliable part."
+   },
+   "scores": {
+    "size": 0.0,
+    "consistency": 0.0,
+    "confidence": 0.5,
+    "ball_flight": 1.0,
+    "coach_fit": 1.0,
+    "total": 0.0
+   },
+   "ball_flight": {
+    "link": null,
+    "note": "TPI: block right and hook left; inconsistent strike and lost power."
+   },
+   "coach_link": null,
+   "research_flagged": 0,
+   "research_line": null,
+   "vs_baseline_word": null,
+   "approx_inches": null,
+   "evidence": [
+    {
+     "swing_id": "swing-1",
+     "swing_n": 1,
+     "p": "P7",
+     "frame": 250,
+     "club": "iron",
+     "fired": false,
+     "value": 1.9,
+     "percentile_vs_baseline": null,
+     "baseline_group": null
+    },
+    {
+     "swing_id": "swing-2",
+     "swing_n": 2,
+     "p": "P7",
+     "frame": 280,
+     "club": "iron",
+     "fired": false,
+     "value": 4.6,
+     "percentile_vs_baseline": null,
+     "baseline_group": null
+    },
+    {
+     "swing_id": "swing-3",
+     "swing_n": 3,
+     "p": "P7",
+     "frame": 153,
+     "club": "driver",
+     "fired": false,
+     "value": 3.0,
+     "percentile_vs_baseline": null,
+     "baseline_group": null
+    }
+   ],
+   "sources": [
+    {
+     "id": "chu2010_predictors",
+     "type": "paper",
+     "claim": "Hold your forward bend from the top through impact, keep the wrist set until late, then release fast, shift onto the lead foot early, and let the trunk tilt away from the target into impact. Late upward body movement isn't necessarily a fault; losing forward tilt is.",
+     "url": "https://doi.org/10.1080/02640414.2010.507249"
+    },
+    {
+     "id": "yamamoto2023_single_camera_dtl",
+     "type": "paper",
+     "claim": "Coach stable forward tilt (low variability from P1 to P7) rather than a target angle. Treat the club loop as a style descriptor unless the ball flight suggests a matching path problem.",
+     "url": "https://doi.org/10.3389/fspor.2023.1272038"
+    },
+    {
+     "id": "zheng2008_skill_levels",
+     "type": "paper",
+     "claim": "Skill gaps show up as a fuller trunk turn and arm structure at the top and faster distal segments. Sex differences mean one 'ideal' angle shouldn't be applied to everyone.",
+     "url": "https://doi.org/10.1055/s-2007-989229"
+    },
+    {
+     "id": "peebles2021_2d_sagittal",
+     "type": "paper",
+     "claim": "Sagittal-plane angles from one camera (forward tilt and knee flex in DTL) are usable for tracking change within a person. Be cautious comparing absolute values between people.",
+     "url": "https://doi.org/10.1007/s10439-020-02569-y"
+    },
+    {
+     "id": "tpi:Loss of Posture",
+     "type": "tpi",
+     "claim": "Any significant change from the body angles established at address during the swing (standing up, dipping, losing trunk bend or knee flex). It disrupts timing, balance and rhythm.",
+     "url": "https://www.mytpi.com/improve-my-game/swing-characteristics/loss-of-posture"
+    },
+    {
+     "id": "coaches:false_turn",
+     "type": "coach",
+     "claim": "Targeted by Monte Scheinblum. At P4 the lead shoulder has risen or tilted toward the target rather than staying down; the apparent turn is a tilt.",
+     "url": "https://rebelliongolf.com/the-no-turn-cast-drill/"
+    },
+    {
+     "id": "coaches:early_extension",
+     "type": "coach",
+     "claim": "Targeted by Chris Como, Chuck Quinton - Rotary Swing (Tour Method), George Gankas, Martin Chuck - Tour Striker, Monte Scheinblum. Between P4 and P7 the pelvis/buttocks move toward the ball off the address 'butt line', the spine angle straightens, and the head rises.",
+     "url": "https://golf.com/instruction/chair-drill-cure-early-extension-chris-como"
+    }
+   ],
+   "drills": [
+    {
+     "name": "No Turn Cast",
+     "how": "Going back, set the wrists without consciously turning (you'll still turn). From the top, deliberately try to cast the club toward the ball, releasing the hinge early toward shaft-parallel with no shoulder tilt.",
+     "source": "Monte Scheinblum",
+     "source_type": "coach",
+     "url": "https://rebelliongolf.com/the-no-turn-cast-drill/",
+     "kind": "swing"
+    },
+    {
+     "name": "Sweep the Dust",
+     "how": "Swing-feel drill for keeping the shoulders turning on their original tilt so the body does not have to stand up.",
+     "source": "TPI",
+     "source_type": "tpi",
+     "url": "https://www.mytpi.com/improve-my-game/swing-characteristics/loss-of-posture",
+     "kind": "swing"
+    }
+   ],
+   "disagreements": [
+    {
+     "topic": "Is early extension a fault or a symptom?",
+     "how_to_handle": "Trace back first. If P4/P5 show a steep or stuck delivery, fix that (it may remove the extension). If posture is the cause (deep knee flex, butt-out set), change P1. Only drill the pelvis directly (chair) when upstream positions are clean."
+    },
+    {
+     "topic": "Posture at address",
+     "how_to_handle": "Grade posture on balance (armpits/hands under the shoulders, weight over the mid-foot) and on its consequences (P7 early extension), not on spine-angle numbers."
+    }
+   ],
+   "do_not_conclude": [
+    "Injury risk or diagnosis",
+    "Absolute norm comparisons"
+   ],
+   "trace_upstream": "Late upward movement is not a fault by itself (Chu 2010 found whole-body rise near impact went with more ball speed); losing forward tilt is.",
+   "screens": [
+    "Overhead Deep Squat Test",
+    "Toe Touch Test",
+    "Seated Trunk Rotation Test"
+   ],
+   "status": "clear",
+   "provisional": false
+  }
+ ],
+ "not_checked": [
+  {
+   "id": "over_the_top",
+   "name": "Over the top",
+   "reason": "Needs your own baseline (swingpositions baseline): this check only compares you with yourself.",
+   "view_required": "down_the_line"
+  },
+  {
+   "id": "stuck_inside",
+   "name": "Stuck / club too far under in delivery",
+   "reason": "Needs your own baseline (swingpositions baseline): this check only compares you with yourself.",
+   "view_required": "down_the_line"
+  },
+  {
+   "id": "casting",
+   "name": "Early release (casting)",
+   "reason": "Needs your own baseline (swingpositions baseline): this check only compares you with yourself.",
+   "view_required": "down_the_line"
+  },
+  {
+   "id": "flying_elbow",
+   "name": "Trail elbow behind at the top (flying elbow)",
+   "reason": "Needs your own baseline (swingpositions baseline): this check only compares you with yourself.",
+   "view_required": "down_the_line"
+  },
+  {
+   "id": "narrow_top",
+   "name": "Narrow top (hands close to the head)",
+   "reason": "Needs your own baseline (swingpositions baseline): this check only compares you with yourself.",
+   "view_required": "down_the_line"
+  },
+  {
+   "id": "head_rise",
+   "name": "Head rising going back",
+   "reason": "Needs your own baseline (swingpositions baseline): this check only compares you with yourself.",
+   "view_required": "down_the_line"
+  },
+  {
+   "id": "late_buckle",
+   "name": "Dipping after impact (late buckle)",
+   "reason": "Needs your own baseline (swingpositions baseline): this check only compares you with yourself.",
+   "view_required": "down_the_line"
+  },
+  {
+   "id": "hanging_back",
+   "name": "Hanging back (DTL proxy)",
+   "reason": "Needs a face-on video.",
+   "view_required": "face_on"
+  },
+  {
+   "id": "tempo_rushed",
+   "name": "Quick transition / short backswing for the downswing",
+   "reason": "Needs your own baseline (swingpositions baseline): this check only compares you with yourself.",
+   "view_required": "any"
+  },
+  {
+   "id": "tempo_inconsistent",
+   "name": "Tempo varies swing to swing",
+   "reason": "Needs 5 or more swings in the session to measure a swing-to-swing spread.",
+   "view_required": "any"
+  },
+  {
+   "id": "sway",
+   "name": "Sway",
+   "reason": "Needs a face-on video.",
+   "view_required": "face_on"
+  },
+  {
+   "id": "slide",
+   "name": "Slide",
+   "reason": "Needs a face-on video.",
+   "view_required": "face_on"
+  },
+  {
+   "id": "reverse_spine",
+   "name": "Reverse spine angle",
+   "reason": "Needs a face-on video.",
+   "view_required": "face_on"
+  },
+  {
+   "id": "forward_lunge",
+   "name": "Forward lunge",
+   "reason": "Needs a face-on video.",
+   "view_required": "face_on"
+  },
+  {
+   "id": "scooping",
+   "name": "Scooping",
+   "reason": "Needs a face-on view or a measurement we do not have yet.",
+   "view_required": "face_on"
+  },
+  {
+   "id": "chicken_wing",
+   "name": "Chicken wing",
+   "reason": "Needs a face-on view or a measurement we do not have yet.",
+   "view_required": "face_on"
+  },
+  {
+   "id": "s_posture",
+   "name": "S-posture",
+   "reason": "Needs a body silhouette (lower-back contour); pose keypoints have no spine points.",
+   "view_required": "down_the_line"
+  },
+  {
+   "id": "c_posture",
+   "name": "C-posture",
+   "reason": "Needs the upper-back contour; not measured yet.",
+   "view_required": "down_the_line"
+  },
+  {
+   "id": "trail_heel_release",
+   "name": "Trail side releasing through the ball",
+   "reason": "Needs your own baseline (swingpositions baseline): this check only compares you with yourself.",
+   "view_required": "down_the_line"
+  }
+ ],
+ "progress": [],
+ "next_session": {
+  "capture": [
+   "Down the line: phone on the target line, behind the hands, at hand height, with your whole body and the club at the top in frame (head to feet).",
+   "Face-on as well if you can: a second phone square to your chest, also head to feet. That is the only way to check sway, slide and hip shift.",
+   "Slow motion (120 or 240 fps). Export the original file so the full frame rate comes across.",
+   "At least 10 swings with the driver and 10 with a 7-iron, the same camera spots for both. Hold each finish for a beat.",
+   "If a launch monitor is there, note start line and curve for each swing so the video can be paired with ball flight.",
+   "This time 2 checks were switched off because part of the body was out of frame."
+  ],
+  "drill_block": [
+   {
+    "item": "Early extension",
+    "drills": [
+     {
+      "name": "Chair drill",
+      "how": "Arms crossed, knees within an inch of a chair seat facing you; turn back and through without touching it. Progression: start 4-5 inches away, let the knees move closer in the downswing, then stand up and away through impact.",
+      "source": "Chris Como",
+      "source_type": "coach",
+      "url": "https://golf.com/instruction/chair-drill-cure-early-extension-chris-como",
+      "kind": "swing"
+     },
+     {
+      "name": "Wall butt drill",
+      "how": "Stand with the glutes an inch from a wall. Turn back until the trail glute touches; start down by letting the lead glute move back to the wall while the trail glute stays, then push off the lead leg.",
+      "source": "TPI",
+      "source_type": "tpi",
+      "url": "https://www.youtube.com/watch?v=p8eZMeluI6U",
+      "kind": "swing"
+     },
+     {
+      "name": "Pull-from-the-lead-side hip clear",
+      "how": "In posture, rehearse the downswing by shifting to the lead side and using the lead hip, leg and oblique to pull the hip back and open, instead of driving the trail leg into the ball. Check the spine angle holds.",
+      "source": "Chuck Quinton - Rotary Swing (Tour Method)",
+      "source_type": "coach",
+      "url": "https://www.rotaryswing.com/golf-lessons-blog/how-to-stop-losing-your-posture-in-the-golf-swing",
+      "kind": "swing"
+     }
+    ],
+    "dose": "3 rounds of 5 rehearsals then 5 balls, then 5 normal shots filmed"
+   }
+  ],
+  "measure_next": [
+   {
+    "metric": "tailbone_line_P7_T",
+    "label": "Tailbone line at impact",
+    "plain": "Back of the pelvis vs its address line at impact; positive = toward the ball (TPI early extension).",
+    "baseline_median": null,
+    "target": "Move it toward the research line on most swings, without the tempo changing."
+   },
+   {
+    "metric": "downswing_s",
+    "label": "Downswing time",
+    "baseline_median": null,
+    "target": "Unchanged: the drill should not slow the downswing."
+   }
+  ],
+  "coach": "Show the priority clips to a qualified coach before changing anything; Coach Brain suggests, a coach who has seen you swing decides."
+ },
+ "swings": [
+  {
+   "id": "swing-1",
+   "n": 1,
+   "view": "down_the_line",
+   "mode": "slow-motion",
+   "capture_fps": 120,
+   "club": "iron",
+   "club_source": "estimated",
+   "source": "swing-1.mp4",
+   "events": {
+    "P1": 119,
+    "P2": 171,
+    "P3": 188,
+    "P4": 220,
+    "P5": 238,
+    "P6": 245,
+    "P7": 250,
+    "P8": 259,
+    "P9": 270,
+    "P10": 322
+   },
+   "tempo": {
+    "backswing_s": 0.8417,
+    "downswing_s": 0.25,
+    "ratio": 3.37,
+    "transition_s": 0.15
+   },
+   "metrics": {
+    "address_hands_from_shoulders_T": 0.099,
+    "address_shaft_elev_deg": 57.0,
+    "address_spine_tilt_deg": 32.9,
+    "address_trail_knee_deg": 153.4,
+    "arm_shaft_P4_deg": 158.2,
+    "arm_shaft_P5_deg": 96.5,
+    "arm_shaft_P6_deg": 162.6,
+    "backswing_s": 0.8417,
+    "butt_line_P7_T": 0.18,
+    "downswing_s": 0.25,
+    "ear_off_posture_line_P4_T": 0.036,
+    "ear_off_posture_line_P7_T": -0.095,
+    "finish_hands_height_T": 0.227,
+    "finish_spine_deg": 15.2,
+    "flat_shoulder_P4_T": -0.291,
+    "hands_P5_vs_P3_height_T": -0.346,
+    "hands_P5_vs_P3_out_T": 0.374,
+    "hands_P6_vs_P2_depth_T": -0.295,
+    "hands_P6_vs_P2_height_T": -0.152,
+    "hands_P7_vs_P1_height_T": 0.112,
+    "hands_P7_vs_P1_out_T": 0.109,
+    "hands_depth_P4_T": 0.72,
+    "hands_head_dist_P4_T": 1.274,
+    "hands_height_P4_T": 0.736,
+    "head_change_P7_T": -0.177,
+    "head_rise_P4_T": 0.073,
+    "head_toward_ball_P7_T": -0.097,
+    "hip_drop_P7_P9_T": 0.06,
+    "hips_toward_ball_P4_P6_T": 0.02,
+    "hips_toward_ball_P4_T": 0.092,
+    "hips_toward_ball_P7_T": 0.109,
+    "lead_arm_P4_deg": -46.8,
+    "ratio": 3.37,
+    "release_150_before_impact_s": 0.242,
+    "shaft_P3_elev_deg": 51.0,
+    "shaft_P6_vs_address_deg": 6.4,
+    "shaft_angle_P4_deg": 115.0,
+    "shoulder_line_P4_deg": -27.2,
+    "slot_above_B_P5_P6_T": 0.022,
+    "slot_above_B_P5_T": 0.073,
+    "slot_vs_A_P6_T": 0.266,
+    "spine_tilt_change_P4_deg": -6.4,
+    "spine_tilt_change_P7_deg": -10.0,
+    "tailbone_cross_before_impact_s": 0.017,
+    "tailbone_line_P4_T": -0.011,
+    "tailbone_line_P7_T": 0.18,
+    "takeaway_s": 0.4333,
+    "tilt_change_P4_P7_deg": 1.9,
+    "tilt_change_P4_deg": 1.1,
+    "tilt_change_P7_deg": 3.0,
+    "tilt_ear_hip_P1_deg": 52.2,
+    "tilt_sd_P1_P7_deg": 1.4,
+    "trail_elbow_behind_shoulder_P4_T": 0.462,
+    "trail_heel_lift_P7_T": 0.171,
+    "trail_heel_lift_P8_T": 0.236,
+    "trail_hip_rise_P4_P5_T": 0.005,
+    "trail_hip_rise_P4_P6_T": 0.0,
+    "trail_knee_P4_deg": 165.5,
+    "trail_upper_arm_P4_deg": 94.7,
+    "transition_s": 0.15
+   },
+   "metrics_off": [],
+   "coverage": {
+    "head": 1.0,
+    "shoulders": 1.0,
+    "arms": 0.79,
+    "hips": 1.0,
+    "knees": 1.0,
+    "feet": 1.0
+   },
+   "flags": [
+    "early_extension",
+    "stable_tilt",
+    "tempo_rhythm"
+   ]
+  },
+  {
+   "id": "swing-2",
+   "n": 2,
+   "view": "down_the_line",
+   "mode": "slow-motion",
+   "capture_fps": 120,
+   "club": "iron",
+   "club_source": "estimated",
+   "source": "swing-2.mp4",
+   "events": {
+    "P1": 132,
+    "P2": 195,
+    "P3": 213,
+    "P4": 248,
+    "P5": 267,
+    "P6": 275,
+    "P7": 280,
+    "P8": 282,
+    "P9": 295,
+    "P10": 342
+   },
+   "tempo": {
+    "backswing_s": 0.9667,
+    "downswing_s": 0.2667,
+    "ratio": 3.62,
+    "transition_s": 0.1583
+   },
+   "metrics": {
+    "address_hands_from_shoulders_T": -0.18,
+    "address_shaft_elev_deg": 53.0,
+    "address_spine_tilt_deg": 40.9,
+    "address_trail_knee_deg": null,
+    "arm_shaft_P4_deg": 178.6,
+    "arm_shaft_P5_deg": 89.5,
+    "arm_shaft_P6_deg": 65.0,
+    "backswing_s": 0.9667,
+    "butt_line_P7_T": 0.098,
+    "downswing_s": 0.2667,
+    "ear_off_posture_line_P4_T": 0.066,
+    "ear_off_posture_line_P7_T": -0.03,
+    "finish_hands_height_T": 0.604,
+    "finish_spine_deg": 18.5,
+    "flat_shoulder_P4_T": -0.18,
+    "hands_P5_vs_P3_height_T": -0.143,
+    "hands_P5_vs_P3_out_T": 0.038,
+    "hands_P6_vs_P2_depth_T": 0.078,
+    "hands_P6_vs_P2_height_T": -0.168,
+    "hands_P7_vs_P1_height_T": 0.167,
+    "hands_P7_vs_P1_out_T": 0.017,
+    "hands_depth_P4_T": 0.324,
+    "hands_head_dist_P4_T": 1.044,
+    "hands_height_P4_T": 0.795,
+    "head_change_P7_T": -0.096,
+    "head_rise_P4_T": 0.069,
+    "head_toward_ball_P7_T": -0.131,
+    "hip_drop_P7_P9_T": 0.032,
+    "hips_toward_ball_P4_P6_T": -0.029,
+    "hips_toward_ball_P4_T": 0.085,
+    "hips_toward_ball_P7_T": 0.048,
+    "lead_arm_P4_deg": -26.4,
+    "ratio": 3.62,
+    "release_150_before_impact_s": 0.258,
+    "shaft_P3_elev_deg": 77.0,
+    "shaft_P6_vs_address_deg": 82.0,
+    "shaft_angle_P4_deg": 115.0,
+    "shoulder_line_P4_deg": -36.3,
+    "slot_above_B_P5_P6_T": 0.012,
+    "slot_above_B_P5_T": 0.005,
+    "slot_vs_A_P6_T": 0.449,
+    "spine_tilt_change_P4_deg": -6.1,
+    "spine_tilt_change_P7_deg": -11.7,
+    "tailbone_cross_before_impact_s": 0.033,
+    "tailbone_line_P4_T": -0.007,
+    "tailbone_line_P7_T": -0.002,
+    "takeaway_s": 0.525,
+    "tilt_change_P4_P7_deg": 4.6,
+    "tilt_change_P4_deg": -1.7,
+    "tilt_change_P7_deg": 2.9,
+    "tilt_ear_hip_P1_deg": 47.7,
+    "tilt_sd_P1_P7_deg": 1.3,
+    "trail_elbow_behind_shoulder_P4_T": 0.229,
+    "trail_heel_lift_P7_T": 0.148,
+    "trail_heel_lift_P8_T": 0.185,
+    "trail_hip_rise_P4_P5_T": -0.014,
+    "trail_hip_rise_P4_P6_T": -0.033,
+    "trail_knee_P4_deg": null,
+    "trail_upper_arm_P4_deg": 104.5,
+    "transition_s": 0.1583
+   },
+   "metrics_off": [
+    "address_trail_knee_deg",
+    "trail_knee_P4_deg"
+   ],
+   "coverage": {
+    "head": 1.0,
+    "shoulders": 1.0,
+    "arms": 0.71,
+    "hips": 1.0,
+    "knees": 0.79,
+    "feet": 0.86
+   },
+   "flags": [
+    "stable_tilt",
+    "tempo_rhythm"
+   ]
+  },
+  {
+   "id": "swing-3",
+   "n": 3,
+   "view": "down_the_line",
+   "mode": "slow-motion",
+   "capture_fps": 120,
+   "club": "driver",
+   "club_source": "estimated",
+   "source": "swing-3.mp4",
+   "events": {
+    "P1": 24,
+    "P2": 75,
+    "P3": 90,
+    "P4": 124,
+    "P5": 141,
+    "P6": 149,
+    "P7": 153,
+    "P8": 159,
+    "P9": 169,
+    "P10": 198
+   },
+   "tempo": {
+    "backswing_s": 0.8333,
+    "downswing_s": 0.2417,
+    "ratio": 3.45,
+    "transition_s": 0.1417
+   },
+   "metrics": {
+    "address_hands_from_shoulders_T": 0.316,
+    "address_shaft_elev_deg": 35.0,
+    "address_spine_tilt_deg": 38.8,
+    "address_trail_knee_deg": 144.1,
+    "arm_shaft_P4_deg": 124.0,
+    "arm_shaft_P5_deg": 150.4,
+    "arm_shaft_P6_deg": 92.8,
+    "backswing_s": 0.8333,
+    "butt_line_P7_T": 0.286,
+    "downswing_s": 0.2417,
+    "ear_off_posture_line_P4_T": 0.077,
+    "ear_off_posture_line_P7_T": -0.101,
+    "finish_hands_height_T": 0.424,
+    "finish_spine_deg": 21.3,
+    "flat_shoulder_P4_T": -0.187,
+    "hands_P5_vs_P3_height_T": -0.072,
+    "hands_P5_vs_P3_out_T": 0.556,
+    "hands_P6_vs_P2_depth_T": -0.601,
+    "hands_P6_vs_P2_height_T": -0.3,
+    "hands_P7_vs_P1_height_T": 0.226,
+    "hands_P7_vs_P1_out_T": -0.023,
+    "hands_depth_P4_T": 0.87,
+    "hands_head_dist_P4_T": 1.38,
+    "hands_height_P4_T": 0.54,
+    "head_change_P7_T": -0.163,
+    "head_rise_P4_T": 0.041,
+    "head_toward_ball_P7_T": -0.124,
+    "hip_drop_P7_P9_T": 0.003,
+    "hips_toward_ball_P4_P6_T": 0.008,
+    "hips_toward_ball_P4_T": 0.132,
+    "hips_toward_ball_P7_T": 0.111,
+    "lead_arm_P4_deg": -59.0,
+    "ratio": 3.45,
+    "release_150_before_impact_s": 0.117,
+    "shaft_P3_elev_deg": 39.0,
+    "shaft_P6_vs_address_deg": 133.3,
+    "shaft_angle_P4_deg": 87.0,
+    "shoulder_line_P4_deg": -18.8,
+    "slot_above_B_P5_P6_T": 0.276,
+    "slot_above_B_P5_T": 0.293,
+    "slot_vs_A_P6_T": 0.316,
+    "spine_tilt_change_P4_deg": -12.5,
+    "spine_tilt_change_P7_deg": -12.4,
+    "tailbone_cross_before_impact_s": 0.05,
+    "tailbone_line_P4_T": 0.022,
+    "tailbone_line_P7_T": 0.084,
+    "takeaway_s": 0.425,
+    "tilt_change_P4_P7_deg": 3.0,
+    "tilt_change_P4_deg": 3.2,
+    "tilt_change_P7_deg": 6.2,
+    "tilt_ear_hip_P1_deg": 48.9,
+    "tilt_sd_P1_P7_deg": 2.0,
+    "trail_elbow_behind_shoulder_P4_T": 0.481,
+    "trail_heel_lift_P7_T": 0.298,
+    "trail_heel_lift_P8_T": 0.342,
+    "trail_hip_rise_P4_P5_T": -0.021,
+    "trail_hip_rise_P4_P6_T": -0.017,
+    "trail_knee_P4_deg": 155.6,
+    "trail_upper_arm_P4_deg": 79.1,
+    "transition_s": 0.1417
+   },
+   "metrics_off": [],
+   "coverage": {
+    "head": 1.0,
+    "shoulders": 1.0,
+    "arms": 0.86,
+    "hips": 1.0,
+    "knees": 0.93,
+    "feet": 1.0
+   },
+   "flags": [
+    "stable_tilt",
+    "tempo_rhythm"
+   ]
+  }
+ ],
+ "consistency": {
+  "backswing_s": {
+   "n": 3,
+   "median": 0.842,
+   "sd": 0.0747,
+   "cv_pct": 8.5
+  },
+  "downswing_s": {
+   "n": 3,
+   "median": 0.25,
+   "sd": 0.0127,
+   "cv_pct": 5.0
+  },
+  "ratio": {
+   "n": 3,
+   "median": 3.45,
+   "sd": 0.1277,
+   "cv_pct": 3.7
+  }
+ },
+ "bands": null,
+ "limits": [
+  "Clubface angle, face-to-path, or ball curvature cause",
+  "Club path or attack angle in degrees",
+  "Strike quality:",
+  "Clubhead or ball speed, distance, or carry",
+  "Ground forces, pressure percentages, or 'weight on lead foot'",
+  "X-factor degrees, pelvis/torso rotation degrees, or kinematic-sequence order and speeds",
+  "Lead-wrist bowed/cupped or radial-deviation degrees",
+  "Injury risk or diagnosis",
+  "Absolute norm comparisons",
+  "Lateral bend, sway, slide, or hanging back",
+  "Sway, slide, reverse spine angle, scooping or forward lunge from a down-the-line clip"
+ ],
+ "how_it_works": [
+  "Every swing is measured from the video alone: pose keypoints plus the club line, at the P1-P10 positions.",
+  "No personal baseline was given, so each number is compared with the research range where one exists.",
+  "A check only counts if the measurement passed a visual check in development testing; thresholds TPI or papers give are labelled, and our own (reasoned) ones get less weight.",
+  "One priority at most, chosen by size x consistency x confidence.",
+  "Video cannot show face, path, strike, forces, X-factor or sequence; those are never claimed.",
+  "No coach profile was given, so no coach is named; a qualified coach who has seen you swing should decide what to change."
+ ],
+ "wording": {
+  "coach_name": null,
+  "coach_who": "a coach",
+  "coach_object": "them",
+  "coach_plan": "A qualified coach who has seen you swing should decide what to change.",
+  "coach_card": null,
+  "coach_link_notes": {},
+  "ball_flight_card": "Video cannot see face or path, so any ball-flight link here is a lead to check on a launch monitor, not a proof.",
+  "ball_flight_sentence": null,
+  "path_note": null
+ }
+}
