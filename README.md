@@ -251,6 +251,22 @@ as they are, with a warning. The site is plain HTML, CSS and ES modules with a s
 and no network calls, so any static host works. Options, routes, keys and the corrections file:
 [docs/viewer.md](docs/viewer.md); the `data.json` it reads: [docs/viewer-data.md](docs/viewer-data.md).
 
+## Coach Brain
+
+`swingpositions coach` turns analysed swings into a short coaching read: at most one thing to work on, what is
+already working, drills from named coaches and TPI with links, and what video cannot tell you. It compares your
+numbers with research ranges and, if you build one with `swingpositions baseline`, with your own normal swing.
+Add your coach's profile (`--coach`) and the read follows their focus; without one it names no coach and says a
+qualified coach should decide. It organises evidence; it does not replace a coach.
+
+```sh
+swingpositions coach examples/swing-1.json examples/swing-2.json examples/swing-3.json --out coach/
+swingpositions viewer examples/swing-*.json --coach-report coach/coach_report.json --out example-site/ --serve 8000
+```
+
+Output for the three example swings: [examples/coach/READOUT.md](examples/coach/READOUT.md). Profiles, baseline,
+what it measures and its limits: [docs/coach-brain.md](docs/coach-brain.md).
+
 ## Development
 
 ```sh
