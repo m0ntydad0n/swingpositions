@@ -22,6 +22,8 @@ dist/
 *.jpeg
 *.png
 !docs/images/*.png
+!docs/images/*.jpg
+!examples/*.mp4
 /out/
 /results/
 

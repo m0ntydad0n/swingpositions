@@ -3,6 +3,10 @@ Copyright 2026 John Montgomery
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
+Example media:
+- examples/*.mp4: the author's own swing videos, licensed CC BY 4.0 (see examples/README.md). Not included in
+  the built package.
+
 Bundled third-party files:
 - Barlow font (src/swingpositions/viewer_static/fonts/Barlow-*.woff2), Copyright 2017 The Barlow Project
   Authors (https://github.com/jpt/barlow), SIL Open Font License 1.1; the licence text ships next to the

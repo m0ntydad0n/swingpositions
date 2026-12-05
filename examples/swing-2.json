@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "tool": {
+    "name": "swingpositions",
+    "version": "0.1.0"
+  },
+  "video": {
+    "name": "swing-2.mp4",
+    "stored_fps": 30.0,
+    "frames": 494,
+    "width": 720,
+    "height": 960
+  },
+  "capture_fps": 120,
+  "capture_fps_source": "downswing-length",
+  "stored_fps": 30.0,
+  "slowmo_factor": 4.0,
+  "handedness": "right",
+  "view": "down-the-line",
+  "swings": [
+    {
+      "index": 1,
+      "frame_range": [
+        0,
+        493
+      ],
+      "mode": "slow-motion",
+      "events": [
+        {
+          "p": "P1",
+          "name": "Address",
+          "frame": 132,
+          "time_s": 1.1,
+          "video_time_s": 4.4,
+          "cue": "hands at rest just before the takeaway",
+          "confidence": 0.7
+        },
+        {
+          "p": "P2",
+          "name": "Shaft parallel · backswing",
+          "frame": 195,
+          "time_s": 1.625,
+          "video_time_s": 6.5,
+          "cue": "clubhead passes hand height",
+          "confidence": 0.85
+        },
+        {
+          "p": "P3",
+          "name": "Lead arm parallel · backswing",
+          "frame": 213,
+          "time_s": 1.775,
+          "video_time_s": 7.1,
+          "cue": "lead wrist rises to lead-shoulder height",
+          "confidence": 0.75
+        },
+        {
+          "p": "P4",
+          "name": "Top",
+          "frame": 248,
+          "time_s": 2.0667,
+          "video_time_s": 8.2667,
+          "cue": "middle of the pause at the top",
+          "confidence": 0.8
+        },
+        {
+          "p": "P5",
+          "name": "Lead arm parallel · downswing",
+          "frame": 267,
+          "time_s": 2.225,
+          "video_time_s": 8.9,
+          "cue": "hands drop through lead-arm-parallel height",
+          "confidence": 0.85
+        },
+        {
+          "p": "P6",
+          "name": "Shaft parallel · downswing",
+          "frame": 275,
+          "time_s": 2.2917,
+          "video_time_s": 9.1667,
+          "cue": "clubhead passes hand height (shaft end-on, bridged)",
+          "confidence": 0.85
+        },
+        {
+          "p": "P7",
+          "name": "Impact",
+          "frame": 280,
+          "time_s": 2.3333,
+          "video_time_s": 9.3333,
+          "cue": "hands lowest point",
+          "confidence": 0.9
+        },
+        {
+          "p": "P8",
+          "name": "Shaft parallel · follow-through",
+          "frame": 282,
+          "time_s": 2.35,
+          "video_time_s": 9.4,
+          "cue": "clubhead passes hand height",
+          "confidence": 0.85
+        },
+        {
+          "p": "P9",
+          "name": "Trail arm parallel · follow-through",
+          "frame": 295,
+          "time_s": 2.4583,
+          "video_time_s": 9.8333,
+          "cue": "shaft points up in the follow-through",
+          "confidence": 0.75
+        },
+        {
+          "p": "P10",
+          "name": "Finish",
+          "frame": 342,
+          "time_s": 2.85,
+          "video_time_s": 11.4,
+          "cue": "body and club come to rest",
+          "confidence": 0.7
+        }
+      ],
+      "tempo": {
+        "backswing_s": 0.9667,
+        "downswing_s": 0.2667,
+        "ratio": 3.62,
+        "takeaway_s": 0.525,
+        "transition_s": 0.1583,
+        "delivery_s": 0.1083,
+        "release_s": 0.5167
+      },
+      "flags": {
+        "address_before_clip": false,
+        "finish_after_clip": false
+      },
+      "torso_px": 124.6
+    }
+  ],
+  "crop": [
+    0,
+    120,
+    717,
+    847
+  ]
+}
