@@ -1,0 +1,13 @@
+swingpositions
+Copyright 2026 swingpositions contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party software used at run time (installed as dependencies, not bundled):
+- MediaPipe (https://github.com/google-ai-edge/mediapipe), Apache License 2.0.
+- OpenCV (https://opencv.org), Apache License 2.0.
+- NumPy and SciPy, BSD licenses.
+
+The MediaPipe Pose Landmarker model file is NOT included in this distribution. `swingpositions model download`
+fetches it from Google's official model storage on first use. Its use is subject to Google's terms and model
+card: https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker

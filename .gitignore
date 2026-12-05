@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.DS_Store
+
+# never commit videos, tracks, model files or analysis output
+*.mp4
+*.mov
+*.MOV
+*.m4v
+*.avi
+*.npz
+*.task
+*.jpg
+*.jpeg
+*.png
+/out/
+/results/
