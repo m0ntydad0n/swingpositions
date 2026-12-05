@@ -21,5 +21,11 @@ dist/
 *.jpg
 *.jpeg
 *.png
+!docs/images/*.png
 /out/
 /results/
+
+# local tooling
+uv.lock
+/site/
+/demo-site/
