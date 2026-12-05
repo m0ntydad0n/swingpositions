@@ -201,6 +201,16 @@ export function isSlow(swing) {
   return swing.mode === 'slow-motion';
 }
 
+/** "in slow motion" / "at normal speed" split of a list of swings, without zero parts. */
+export function modeSplit(swings) {
+  const n = swings.length;
+  const slow = swings.filter(isSlow).length;
+  const real = n - slow;
+  if (slow && real) return `${slow} in slow motion, ${real} at normal speed`;
+  const what = slow ? 'in slow motion' : 'at normal speed';
+  return n === 1 ? `filmed ${what}` : `all ${what}`;
+}
+
 /** 'Slow-mo 120' / 'Real-time 30' (short: 'Slow-mo' / 'Real-time'). */
 export function modeLabel(swing, short = false) {
   const base = isSlow(swing) ? 'Slow-mo' : 'Real-time';

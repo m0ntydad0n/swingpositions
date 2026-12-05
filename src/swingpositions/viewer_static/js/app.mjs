@@ -1,5 +1,5 @@
 // App shell: load data, route by hash, mount one view at a time.
-import { backLink, formatRoute, isSlow, parseRoute, siteTitle } from './core.mjs';
+import { backLink, formatRoute, modeSplit, parseRoute, siteTitle } from './core.mjs';
 import { h, fill } from './dom.mjs';
 import { createStore } from './store.mjs';
 import { listView } from './views/list.mjs';
@@ -53,10 +53,9 @@ function fillHeader(data, swings) {
   site = siteTitle(data.site);
   document.getElementById('site-title').textContent = site;
   const intro = data.site && typeof data.site.intro === 'string' && data.site.intro.trim() ? data.site.intro.trim() : null;
-  const slow = swings.filter(isSlow).length;
   const videos = new Set(swings.map((s) => s.source?.video).filter(Boolean)).size;
-  const counts = `${swings.length} swing${swings.length === 1 ? '' : 's'}${videos ? ` from ${videos} video${videos === 1 ? '' : 's'}` : ''}: `
-    + `${slow} in slow motion, ${swings.length - slow} at normal speed.`;
+  const counts = `${swings.length} swing${swings.length === 1 ? '' : 's'}${videos ? ` from ${videos} video${videos === 1 ? '' : 's'}` : ''}, `
+    + `${modeSplit(swings)}.`;
   document.getElementById('session-line').textContent = intro ? `${intro} ${counts}` : counts;
   const back = backLink(data.site);
   if (back) {

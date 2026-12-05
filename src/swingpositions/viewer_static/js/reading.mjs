@@ -44,10 +44,17 @@ export function tempoReading(rows, nCorrections = 0) {
   const t = tempoSummary(rows);
   if (!t.n) return ['There are no complete swings to read tempo from.'];
   const out = [];
-  out.push(`Across all ${t.n} swing${t.n === 1 ? '' : 's'} the median backswing is ${r2(t.all.back)} s and the median downswing is ${r2(t.all.down)} s. `
+  if (t.n === 1) {
+    const where = t.inBand ? 'inside' : t.above ? 'above' : 'below';
+    out.push(`The backswing takes ${r2(t.all.back)} s and the downswing ${r2(t.all.down)} s, about ${r1(t.all.ratio)} to 1. `
+      + `That is ${where} the typical 2.5 to 3.5 band.`);
+    if (nCorrections) out.push(`These numbers include your ${nCorrections} correction${nCorrections === 1 ? '' : 's'}.`);
+    return out;
+  }
+  out.push(`Across all ${t.n} swings the median backswing is ${r2(t.all.back)} s and the median downswing is ${r2(t.all.down)} s. `
     + `That works out to about ${r1(t.all.ratio)} to 1.`);
 
-  let band = `${t.inBand} of ${t.n} swing${t.n === 1 ? ' sits' : 's sit'} inside the 2.5 to 3.5 band`;
+  let band = `${t.inBand} of ${t.n} swings sit inside the 2.5 to 3.5 band`;
   if (t.above > t.n / 2) {
     band += `, and ${t.above} are above it. Above the band means the backswing takes longer compared with the downswing. `
       + 'The downswing is quick; the backswing is the unhurried part.';
@@ -56,7 +63,8 @@ export function tempoReading(rows, nCorrections = 0) {
   } else {
     band += t.above || t.below ? `; ${t.above} are above it and ${t.below} below.` : '.';
   }
-  out.push(band + ` The middle half of the swings run from ${r1(t.q1)} to ${r1(t.q3)} to 1 (all of them: ${r1(t.min)} to ${r1(t.max)}).`);
+  out.push(band + (t.n >= 4 ? ` The middle half of the swings run from ${r1(t.q1)} to ${r1(t.q3)} to 1 (all of them: ${r1(t.min)} to ${r1(t.max)}).`
+    : ` They range from ${r1(t.min)} to ${r1(t.max)} to 1.`));
 
   if (t.slow.n && t.real.n) {
     const d = Math.abs(t.slow.ratio - t.real.ratio);

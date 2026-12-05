@@ -1,17 +1,15 @@
 // About: what the positions mean, how the analyzer finds them, how accurate it is (from data.json), limits.
-import { DEFINITIONS, accuracyRows, frameMs, isSlow } from '../core.mjs';
+import { DEFINITIONS, accuracyRows, frameMs, modeSplit } from '../core.mjs';
 import { h } from '../dom.mjs';
 
 export function aboutView(ctx) {
   const { data, swings } = ctx;
   const names = Object.fromEntries(data.positions.map((x) => [x.p, x.name]));
-  const slow = swings.filter(isSlow).length;
-  const real = swings.length - slow;
   const rates = [...new Set(swings.map((s) => s.capture_fps))].sort((a, b) => b - a);
 
   const el = h('article', { class: 'view about-view prose' },
     h('h2', { class: 'view-title', tabindex: '-1' }, 'How it works'),
-    h('p', { class: 'lede' }, `This site shows ${swings.length} swing${swings.length === 1 ? '' : 's'} (${slow} in slow motion, ${real} at normal speed), `
+    h('p', { class: 'lede' }, `This site shows ${swings.length} swing${swings.length === 1 ? '' : 's'} (${modeSplit(swings)}), `
       + 'each with ten checkpoints marked by the swingpositions analyzer. Everything here is worked out from the video alone.'),
 
     h('section', {},

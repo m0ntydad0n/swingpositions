@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  P_KEYS, computeTempo, effectiveFrames, listRows, median, modeLabel, outOfOrder, referencePick, swingState,
+  P_KEYS, computeTempo, effectiveFrames, listRows, median, modeLabel, modeSplit, outOfOrder, referencePick, swingState,
 } from '../../src/swingpositions/viewer_static/js/core.mjs';
 import { tempoReading, tempoSummary } from '../../src/swingpositions/viewer_static/js/reading.mjs';
 import { fixture, swings } from './helpers.mjs';
@@ -134,6 +134,23 @@ test('tempo reading uses the real-time clips\' own frame step', () => {
   const b = fixture({ capture: 60, frames: 200, ev: [10, 40, 50, 64, 68, 70, 72, 74, 78, 110] });
   const rows = [a, b].map((sw) => ({ sw, tempo: computeTempo(effectiveFrames(sw), sw.capture_fps) }));
   assert.match(tempoReading(rows).join(' '), /17 ms steps/);
+});
+
+test('a single swing reads as one swing, not a median', () => {
+  const sw = fixture();
+  const rows = [{ sw, tempo: computeTempo(effectiveFrames(sw), sw.capture_fps) }];
+  const text = tempoReading(rows).join(' ');
+  assert.match(text, /^The backswing takes 0\.83 s and the downswing 0\.25 s, about 3\.3 to 1\. That is inside the typical/);
+  assert.doesNotMatch(text, /median|all 1|middle half/);
+  const few = [fixture(), fixture({ ev: [40, 90, 105, 150, 158, 165, 170, 179, 190, 240] })].map((s) => ({ sw: s, tempo: computeTempo(effectiveFrames(s), s.capture_fps) }));
+  assert.match(tempoReading(few).join(' '), /They range from 3\.3 to 5\.5 to 1\./);
+});
+
+test('mode split leaves out empty groups', () => {
+  assert.equal(modeSplit([fixture()]), 'filmed in slow motion');
+  assert.equal(modeSplit([fixture(), fixture()]), 'all in slow motion');
+  assert.equal(modeSplit([fixture({ capture: 30 })]), 'filmed at normal speed');
+  assert.equal(modeSplit([fixture(), fixture({ capture: 30 }), fixture()]), '2 in slow motion, 1 at normal speed');
 });
 
 function round4(v) { return Math.round(v * 1e4) / 1e4; }
