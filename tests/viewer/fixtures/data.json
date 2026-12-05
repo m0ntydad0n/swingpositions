@@ -1,0 +1,1423 @@
+{
+ "kind": "swingpositions-viewer",
+ "schema_version": 1,
+ "generated": "2026-01-01T00:00:00+00:00",
+ "tool": {
+  "name": "swingpositions",
+  "version": "0.1.0"
+ },
+ "site": {
+  "title": "Swing positions demo",
+  "intro": "Synthetic demo: stick-figure swings drawn from generated tracks, no real footage."
+ },
+ "positions": [
+  {
+   "p": "P1",
+   "name": "Address"
+  },
+  {
+   "p": "P2",
+   "name": "Shaft parallel · backswing"
+  },
+  {
+   "p": "P3",
+   "name": "Lead arm parallel · backswing"
+  },
+  {
+   "p": "P4",
+   "name": "Top"
+  },
+  {
+   "p": "P5",
+   "name": "Lead arm parallel · downswing"
+  },
+  {
+   "p": "P6",
+   "name": "Shaft parallel · downswing"
+  },
+  {
+   "p": "P7",
+   "name": "Impact"
+  },
+  {
+   "p": "P8",
+   "name": "Shaft parallel · follow-through"
+  },
+  {
+   "p": "P9",
+   "name": "Trail arm parallel · follow-through"
+  },
+  {
+   "p": "P10",
+   "name": "Finish"
+  }
+ ],
+ "swings": [
+  {
+   "id": "demo-slowmo-a",
+   "n": 1,
+   "source": {
+    "result_video": "demo-slowmo-a.mp4",
+    "video": "demo-slowmo-a.mp4",
+    "swing_index": 1,
+    "clip_start": 36,
+    "start_s": 1.2
+   },
+   "mode": "slow-motion",
+   "capture_fps": 120,
+   "capture_fps_source": "downswing-length",
+   "stored_fps": 30.0,
+   "timeline_fps": 30,
+   "frames": 348,
+   "width": 432,
+   "height": 576,
+   "video": "media/demo-slowmo-a.mp4",
+   "stills": {
+    "P1": "stills/demo-slowmo-a_P1.jpg",
+    "P2": "stills/demo-slowmo-a_P2.jpg",
+    "P3": "stills/demo-slowmo-a_P3.jpg",
+    "P4": "stills/demo-slowmo-a_P4.jpg",
+    "P5": "stills/demo-slowmo-a_P5.jpg",
+    "P6": "stills/demo-slowmo-a_P6.jpg",
+    "P7": "stills/demo-slowmo-a_P7.jpg",
+    "P8": "stills/demo-slowmo-a_P8.jpg",
+    "P9": "stills/demo-slowmo-a_P9.jpg",
+    "P10": "stills/demo-slowmo-a_P10.jpg"
+   },
+   "events": [
+    {
+     "p": "P1",
+     "name": "Address",
+     "frame": 60,
+     "video_frame": 96,
+     "time_s": 0.8,
+     "cue": "hands at rest just before the takeaway",
+     "confidence": 0.7
+    },
+    {
+     "p": "P2",
+     "name": "Shaft parallel · backswing",
+     "frame": 120,
+     "video_frame": 156,
+     "time_s": 1.3,
+     "cue": "clubhead passes hand height (shaft end-on, bridged)",
+     "confidence": 0.75
+    },
+    {
+     "p": "P3",
+     "name": "Lead arm parallel · backswing",
+     "frame": 141,
+     "video_frame": 177,
+     "time_s": 1.475,
+     "cue": "lead wrist rises to lead-shoulder height",
+     "confidence": 0.75
+    },
+    {
+     "p": "P4",
+     "name": "Top",
+     "frame": 167,
+     "video_frame": 203,
+     "time_s": 1.6917,
+     "cue": "middle of the pause at the top",
+     "confidence": 0.8
+    },
+    {
+     "p": "P5",
+     "name": "Lead arm parallel · downswing",
+     "frame": 182,
+     "video_frame": 218,
+     "time_s": 1.8167,
+     "cue": "hands drop through lead-arm-parallel height",
+     "confidence": 0.85
+    },
+    {
+     "p": "P6",
+     "name": "Shaft parallel · downswing",
+     "frame": 188,
+     "video_frame": 224,
+     "time_s": 1.8667,
+     "cue": "clubhead passes hand height (shaft end-on, bridged)",
+     "confidence": 0.75
+    },
+    {
+     "p": "P7",
+     "name": "Impact",
+     "frame": 198,
+     "video_frame": 234,
+     "time_s": 1.95,
+     "cue": "hands lowest point",
+     "confidence": 0.9
+    },
+    {
+     "p": "P8",
+     "name": "Shaft parallel · follow-through",
+     "frame": 202,
+     "video_frame": 238,
+     "time_s": 1.9833,
+     "cue": "clubhead passes hand height",
+     "confidence": 0.85
+    },
+    {
+     "p": "P9",
+     "name": "Trail arm parallel · follow-through",
+     "frame": 217,
+     "video_frame": 253,
+     "time_s": 2.1083,
+     "cue": "shaft points up in the follow-through",
+     "confidence": 0.75
+    },
+    {
+     "p": "P10",
+     "name": "Finish",
+     "frame": 274,
+     "video_frame": 310,
+     "time_s": 2.5833,
+     "cue": "body and club come to rest",
+     "confidence": 0.7
+    }
+   ],
+   "tempo": {
+    "backswing_s": 0.8917,
+    "downswing_s": 0.2583,
+    "ratio": 3.45,
+    "takeaway_s": 0.5,
+    "transition_s": 0.125,
+    "delivery_s": 0.1333,
+    "release_s": 0.6333
+   },
+   "flags": {
+    "address_before_clip": false,
+    "finish_after_clip": false
+   },
+   "reference": {
+    "label": "Planted (synthetic truth)",
+    "frames": {
+     "P1": 84,
+     "P2": 118,
+     "P3": 137,
+     "P4": 165,
+     "P5": 182,
+     "P6": 190,
+     "P7": 196,
+     "P8": 206,
+     "P9": 215,
+     "P10": 287
+    }
+   }
+  },
+  {
+   "id": "demo-slowmo-b",
+   "n": 2,
+   "source": {
+    "result_video": "demo-slowmo-b.mp4",
+    "video": "demo-slowmo-b.mp4",
+    "swing_index": 1,
+    "clip_start": 35,
+    "start_s": 1.167
+   },
+   "mode": "slow-motion",
+   "capture_fps": 120,
+   "capture_fps_source": "downswing-length",
+   "stored_fps": 30.0,
+   "timeline_fps": 30,
+   "frames": 353,
+   "width": 432,
+   "height": 576,
+   "video": "media/demo-slowmo-b.mp4",
+   "stills": {
+    "P1": "stills/demo-slowmo-b_P1.jpg",
+    "P2": "stills/demo-slowmo-b_P2.jpg",
+    "P3": "stills/demo-slowmo-b_P3.jpg",
+    "P4": "stills/demo-slowmo-b_P4.jpg",
+    "P5": "stills/demo-slowmo-b_P5.jpg",
+    "P6": "stills/demo-slowmo-b_P6.jpg",
+    "P7": "stills/demo-slowmo-b_P7.jpg",
+    "P8": "stills/demo-slowmo-b_P8.jpg",
+    "P9": "stills/demo-slowmo-b_P9.jpg",
+    "P10": "stills/demo-slowmo-b_P10.jpg"
+   },
+   "events": [
+    {
+     "p": "P1",
+     "name": "Address",
+     "frame": 60,
+     "video_frame": 95,
+     "time_s": 0.7917,
+     "cue": "hands at rest just before the takeaway",
+     "confidence": 0.7
+    },
+    {
+     "p": "P2",
+     "name": "Shaft parallel · backswing",
+     "frame": 123,
+     "video_frame": 158,
+     "time_s": 1.3167,
+     "cue": "clubhead passes hand height (shaft end-on, bridged)",
+     "confidence": 0.75
+    },
+    {
+     "p": "P3",
+     "name": "Lead arm parallel · backswing",
+     "frame": 146,
+     "video_frame": 181,
+     "time_s": 1.5083,
+     "cue": "lead wrist rises to lead-shoulder height",
+     "confidence": 0.75
+    },
+    {
+     "p": "P4",
+     "name": "Top",
+     "frame": 174,
+     "video_frame": 209,
+     "time_s": 1.7417,
+     "cue": "middle of the pause at the top",
+     "confidence": 0.8
+    },
+    {
+     "p": "P5",
+     "name": "Lead arm parallel · downswing",
+     "frame": 188,
+     "video_frame": 223,
+     "time_s": 1.8583,
+     "cue": "hands drop through lead-arm-parallel height",
+     "confidence": 0.85
+    },
+    {
+     "p": "P6",
+     "name": "Shaft parallel · downswing",
+     "frame": 193,
+     "video_frame": 228,
+     "time_s": 1.9,
+     "cue": "clubhead passes hand height (shaft end-on, bridged)",
+     "confidence": 0.75
+    },
+    {
+     "p": "P7",
+     "name": "Impact",
+     "frame": 202,
+     "video_frame": 237,
+     "time_s": 1.975,
+     "cue": "hands lowest point",
+     "confidence": 0.9
+    },
+    {
+     "p": "P8",
+     "name": "Shaft parallel · follow-through",
+     "frame": 207,
+     "video_frame": 242,
+     "time_s": 2.0167,
+     "cue": "clubhead passes hand height",
+     "confidence": 0.85
+    },
+    {
+     "p": "P9",
+     "name": "Trail arm parallel · follow-through",
+     "frame": 220,
+     "video_frame": 255,
+     "time_s": 2.125,
+     "cue": "shaft points up in the follow-through",
+     "confidence": 0.75
+    },
+    {
+     "p": "P10",
+     "name": "Finish",
+     "frame": 291,
+     "video_frame": 326,
+     "time_s": 2.7167,
+     "cue": "body and club come to rest",
+     "confidence": 0.7
+    }
+   ],
+   "tempo": {
+    "backswing_s": 0.95,
+    "downswing_s": 0.2333,
+    "ratio": 4.07,
+    "takeaway_s": 0.525,
+    "transition_s": 0.1167,
+    "delivery_s": 0.1167,
+    "release_s": 0.7417
+   },
+   "flags": {
+    "address_before_clip": false,
+    "finish_after_clip": false
+   },
+   "reference": {
+    "label": "Planted (synthetic truth)",
+    "frames": {
+     "P1": 85,
+     "P2": 121,
+     "P3": 142,
+     "P4": 172,
+     "P5": 188,
+     "P6": 195,
+     "P7": 201,
+     "P8": 211,
+     "P9": 220,
+     "P10": 292
+    }
+   }
+  },
+  {
+   "id": "demo-slowmo-c",
+   "n": 3,
+   "source": {
+    "result_video": "demo-slowmo-c.mp4",
+    "video": "demo-slowmo-c.mp4",
+    "swing_index": 1,
+    "clip_start": 36,
+    "start_s": 1.2
+   },
+   "mode": "slow-motion",
+   "capture_fps": 120,
+   "capture_fps_source": "downswing-length",
+   "stored_fps": 30.0,
+   "timeline_fps": 30,
+   "frames": 333,
+   "width": 432,
+   "height": 576,
+   "video": "media/demo-slowmo-c.mp4",
+   "stills": {
+    "P1": "stills/demo-slowmo-c_P1.jpg",
+    "P2": "stills/demo-slowmo-c_P2.jpg",
+    "P3": "stills/demo-slowmo-c_P3.jpg",
+    "P4": "stills/demo-slowmo-c_P4.jpg",
+    "P5": "stills/demo-slowmo-c_P5.jpg",
+    "P6": "stills/demo-slowmo-c_P6.jpg",
+    "P7": "stills/demo-slowmo-c_P7.jpg",
+    "P8": "stills/demo-slowmo-c_P8.jpg",
+    "P9": "stills/demo-slowmo-c_P9.jpg",
+    "P10": "stills/demo-slowmo-c_P10.jpg"
+   },
+   "events": [
+    {
+     "p": "P1",
+     "name": "Address",
+     "frame": 60,
+     "video_frame": 96,
+     "time_s": 0.8,
+     "cue": "hands at rest just before the takeaway",
+     "confidence": 0.7
+    },
+    {
+     "p": "P2",
+     "name": "Shaft parallel · backswing",
+     "frame": 117,
+     "video_frame": 153,
+     "time_s": 1.275,
+     "cue": "clubhead passes hand height (shaft end-on, bridged)",
+     "confidence": 0.75
+    },
+    {
+     "p": "P3",
+     "name": "Lead arm parallel · backswing",
+     "frame": 137,
+     "video_frame": 173,
+     "time_s": 1.4417,
+     "cue": "lead wrist rises to lead-shoulder height",
+     "confidence": 0.75
+    },
+    {
+     "p": "P4",
+     "name": "Top",
+     "frame": 160,
+     "video_frame": 196,
+     "time_s": 1.6333,
+     "cue": "middle of the pause at the top",
+     "confidence": 0.8
+    },
+    {
+     "p": "P5",
+     "name": "Lead arm parallel · downswing",
+     "frame": 175,
+     "video_frame": 211,
+     "time_s": 1.7583,
+     "cue": "hands drop through lead-arm-parallel height",
+     "confidence": 0.85
+    },
+    {
+     "p": "P6",
+     "name": "Shaft parallel · downswing",
+     "frame": 182,
+     "video_frame": 218,
+     "time_s": 1.8167,
+     "cue": "clubhead passes hand height (shaft end-on, bridged)",
+     "confidence": 0.75
+    },
+    {
+     "p": "P7",
+     "name": "Impact",
+     "frame": 191,
+     "video_frame": 227,
+     "time_s": 1.8917,
+     "cue": "hands lowest point",
+     "confidence": 0.9
+    },
+    {
+     "p": "P8",
+     "name": "Shaft parallel · follow-through",
+     "frame": 195,
+     "video_frame": 231,
+     "time_s": 1.925,
+     "cue": "clubhead passes hand height",
+     "confidence": 0.85
+    },
+    {
+     "p": "P9",
+     "name": "Trail arm parallel · follow-through",
+     "frame": 208,
+     "video_frame": 244,
+     "time_s": 2.0333,
+     "cue": "shaft points up in the follow-through",
+     "confidence": 0.75
+    },
+    {
+     "p": "P10",
+     "name": "Finish",
+     "frame": 268,
+     "video_frame": 304,
+     "time_s": 2.5333,
+     "cue": "body and club come to rest",
+     "confidence": 0.7
+    }
+   ],
+   "tempo": {
+    "backswing_s": 0.8333,
+    "downswing_s": 0.2583,
+    "ratio": 3.23,
+    "takeaway_s": 0.475,
+    "transition_s": 0.125,
+    "delivery_s": 0.1333,
+    "release_s": 0.6417
+   },
+   "flags": {
+    "address_before_clip": false,
+    "finish_after_clip": false
+   },
+   "reference": {
+    "label": "Planted (synthetic truth)",
+    "frames": {
+     "P1": 84,
+     "P2": 115,
+     "P3": 133,
+     "P4": 159,
+     "P5": 176,
+     "P6": 184,
+     "P7": 190,
+     "P8": 199,
+     "P9": 208,
+     "P10": 272
+    }
+   }
+  },
+  {
+   "id": "demo-slowmo-240",
+   "n": 4,
+   "source": {
+    "result_video": "demo-slowmo-240.mp4",
+    "video": "demo-slowmo-240.mp4",
+    "swing_index": 1,
+    "clip_start": 24,
+    "start_s": 0.8
+   },
+   "mode": "slow-motion",
+   "capture_fps": 240,
+   "capture_fps_source": "downswing-length",
+   "stored_fps": 30.0,
+   "timeline_fps": 30,
+   "frames": 657,
+   "width": 432,
+   "height": 576,
+   "video": "media/demo-slowmo-240.mp4",
+   "stills": {
+    "P1": "stills/demo-slowmo-240_P1.jpg",
+    "P2": "stills/demo-slowmo-240_P2.jpg",
+    "P3": "stills/demo-slowmo-240_P3.jpg",
+    "P4": "stills/demo-slowmo-240_P4.jpg",
+    "P5": "stills/demo-slowmo-240_P5.jpg",
+    "P6": "stills/demo-slowmo-240_P6.jpg",
+    "P7": "stills/demo-slowmo-240_P7.jpg",
+    "P8": "stills/demo-slowmo-240_P8.jpg",
+    "P9": "stills/demo-slowmo-240_P9.jpg",
+    "P10": "stills/demo-slowmo-240_P10.jpg"
+   },
+   "events": [
+    {
+     "p": "P1",
+     "name": "Address",
+     "frame": 120,
+     "video_frame": 144,
+     "time_s": 0.6,
+     "cue": "hands at rest just before the takeaway",
+     "confidence": 0.7
+    },
+    {
+     "p": "P2",
+     "name": "Shaft parallel · backswing",
+     "frame": 240,
+     "video_frame": 264,
+     "time_s": 1.1,
+     "cue": "clubhead passes hand height (shaft end-on, bridged)",
+     "confidence": 0.75
+    },
+    {
+     "p": "P3",
+     "name": "Lead arm parallel · backswing",
+     "frame": 282,
+     "video_frame": 306,
+     "time_s": 1.275,
+     "cue": "lead wrist rises to lead-shoulder height",
+     "confidence": 0.75
+    },
+    {
+     "p": "P4",
+     "name": "Top",
+     "frame": 334,
+     "video_frame": 358,
+     "time_s": 1.4917,
+     "cue": "middle of the pause at the top",
+     "confidence": 0.8
+    },
+    {
+     "p": "P5",
+     "name": "Lead arm parallel · downswing",
+     "frame": 362,
+     "video_frame": 386,
+     "time_s": 1.6083,
+     "cue": "hands drop through lead-arm-parallel height",
+     "confidence": 0.85
+    },
+    {
+     "p": "P6",
+     "name": "Shaft parallel · downswing",
+     "frame": 375,
+     "video_frame": 399,
+     "time_s": 1.6625,
+     "cue": "clubhead passes hand height (shaft end-on, bridged)",
+     "confidence": 0.75
+    },
+    {
+     "p": "P7",
+     "name": "Impact",
+     "frame": 391,
+     "video_frame": 415,
+     "time_s": 1.7292,
+     "cue": "hands lowest point",
+     "confidence": 0.9
+    },
+    {
+     "p": "P8",
+     "name": "Shaft parallel · follow-through",
+     "frame": 397,
+     "video_frame": 421,
+     "time_s": 1.7542,
+     "cue": "clubhead passes hand height",
+     "confidence": 0.85
+    },
+    {
+     "p": "P9",
+     "name": "Trail arm parallel · follow-through",
+     "frame": 422,
+     "video_frame": 446,
+     "time_s": 1.8583,
+     "cue": "shaft points up in the follow-through",
+     "confidence": 0.75
+    },
+    {
+     "p": "P10",
+     "name": "Finish",
+     "frame": 519,
+     "video_frame": 543,
+     "time_s": 2.2625,
+     "cue": "body and club come to rest",
+     "confidence": 0.7
+    }
+   ],
+   "tempo": {
+    "backswing_s": 0.8917,
+    "downswing_s": 0.2375,
+    "ratio": 3.75,
+    "takeaway_s": 0.5,
+    "transition_s": 0.1167,
+    "delivery_s": 0.1208,
+    "release_s": 0.5333
+   },
+   "flags": {
+    "address_before_clip": false,
+    "finish_after_clip": false
+   },
+   "reference": {
+    "label": "Planted (synthetic truth)",
+    "frames": {
+     "P1": 168,
+     "P2": 235,
+     "P3": 274,
+     "P4": 329,
+     "P5": 362,
+     "P6": 377,
+     "P7": 390,
+     "P8": 405,
+     "P9": 421,
+     "P10": 536
+    }
+   }
+  },
+  {
+   "id": "demo-realtime-a",
+   "n": 5,
+   "source": {
+    "result_video": "demo-realtime-a.mp4",
+    "video": "demo-realtime-a.mp4",
+    "swing_index": 1,
+    "clip_start": 8,
+    "start_s": 0.267
+   },
+   "mode": "real-time",
+   "capture_fps": 30,
+   "capture_fps_source": "downswing-length",
+   "stored_fps": 30.0,
+   "timeline_fps": 30,
+   "frames": 90,
+   "width": 432,
+   "height": 576,
+   "video": "media/demo-realtime-a.mp4",
+   "stills": {
+    "P1": "stills/demo-realtime-a_P1.jpg",
+    "P2": "stills/demo-realtime-a_P2.jpg",
+    "P3": "stills/demo-realtime-a_P3.jpg",
+    "P4": "stills/demo-realtime-a_P4.jpg",
+    "P5": "stills/demo-realtime-a_P5.jpg",
+    "P6": "stills/demo-realtime-a_P6.jpg",
+    "P7": "stills/demo-realtime-a_P7.jpg",
+    "P8": "stills/demo-realtime-a_P8.jpg",
+    "P9": "stills/demo-realtime-a_P9.jpg",
+    "P10": "stills/demo-realtime-a_P10.jpg"
+   },
+   "events": [
+    {
+     "p": "P1",
+     "name": "Address",
+     "frame": 15,
+     "video_frame": 23,
+     "time_s": 0.7667,
+     "cue": "hands at rest just before the takeaway",
+     "confidence": 0.7
+    },
+    {
+     "p": "P2",
+     "name": "Shaft parallel · backswing",
+     "frame": 31,
+     "video_frame": 39,
+     "time_s": 1.3,
+     "cue": "hand height (club not trackable)",
+     "confidence": 0.6
+    },
+    {
+     "p": "P3",
+     "name": "Lead arm parallel · backswing",
+     "frame": 37,
+     "video_frame": 45,
+     "time_s": 1.5,
+     "cue": "lead wrist rises to lead-shoulder height",
+     "confidence": 0.75
+    },
+    {
+     "p": "P4",
+     "name": "Top",
+     "frame": 44,
+     "video_frame": 52,
+     "time_s": 1.7333,
+     "cue": "middle of the pause at the top",
+     "confidence": 0.8
+    },
+    {
+     "p": "P5",
+     "name": "Lead arm parallel · downswing",
+     "frame": 47,
+     "video_frame": 55,
+     "time_s": 1.8333,
+     "cue": "hands drop through lead-arm-parallel height",
+     "confidence": 0.85
+    },
+    {
+     "p": "P6",
+     "name": "Shaft parallel · downswing",
+     "frame": 50,
+     "video_frame": 58,
+     "time_s": 1.9333,
+     "cue": "hand height (club not trackable)",
+     "confidence": 0.6
+    },
+    {
+     "p": "P7",
+     "name": "Impact",
+     "frame": 51,
+     "video_frame": 59,
+     "time_s": 1.9667,
+     "cue": "hands lowest point",
+     "confidence": 0.9
+    },
+    {
+     "p": "P8",
+     "name": "Shaft parallel · follow-through",
+     "frame": 52,
+     "video_frame": 60,
+     "time_s": 2.0,
+     "cue": "clubhead passes hand height",
+     "confidence": 0.85
+    },
+    {
+     "p": "P9",
+     "name": "Trail arm parallel · follow-through",
+     "frame": 56,
+     "video_frame": 64,
+     "time_s": 2.1333,
+     "cue": "shaft points up in the follow-through",
+     "confidence": 0.75
+    },
+    {
+     "p": "P10",
+     "name": "Finish",
+     "frame": 71,
+     "video_frame": 79,
+     "time_s": 2.6333,
+     "cue": "body and club come to rest",
+     "confidence": 0.7
+    }
+   ],
+   "tempo": {
+    "backswing_s": 0.9667,
+    "downswing_s": 0.2333,
+    "ratio": 4.14,
+    "takeaway_s": 0.5333,
+    "transition_s": 0.1,
+    "delivery_s": 0.1333,
+    "release_s": 0.6667
+   },
+   "flags": {
+    "address_before_clip": false,
+    "finish_after_clip": false
+   },
+   "reference": {
+    "label": "Planted (synthetic truth)",
+    "frames": {
+     "P1": 22,
+     "P2": 31,
+     "P3": 36,
+     "P4": 43,
+     "P5": 47,
+     "P6": 49,
+     "P7": 51,
+     "P8": 53,
+     "P9": 56,
+     "P10": 74
+    }
+   }
+  },
+  {
+   "id": "demo-range-pair-1",
+   "n": 6,
+   "source": {
+    "result_video": "demo-range-pair.mp4",
+    "video": "demo-range-pair.mp4",
+    "swing_index": 1,
+    "clip_start": 9,
+    "start_s": 0.3
+   },
+   "mode": "real-time",
+   "capture_fps": 30,
+   "capture_fps_source": "downswing-length",
+   "stored_fps": 30.0,
+   "timeline_fps": 30,
+   "frames": 88,
+   "width": 432,
+   "height": 576,
+   "video": "media/demo-range-pair-1.mp4",
+   "stills": {
+    "P1": "stills/demo-range-pair-1_P1.jpg",
+    "P2": "stills/demo-range-pair-1_P2.jpg",
+    "P3": "stills/demo-range-pair-1_P3.jpg",
+    "P4": "stills/demo-range-pair-1_P4.jpg",
+    "P5": "stills/demo-range-pair-1_P5.jpg",
+    "P6": "stills/demo-range-pair-1_P6.jpg",
+    "P7": "stills/demo-range-pair-1_P7.jpg",
+    "P8": "stills/demo-range-pair-1_P8.jpg",
+    "P9": "stills/demo-range-pair-1_P9.jpg",
+    "P10": "stills/demo-range-pair-1_P10.jpg"
+   },
+   "events": [
+    {
+     "p": "P1",
+     "name": "Address",
+     "frame": 15,
+     "video_frame": 24,
+     "time_s": 0.8,
+     "cue": "hands at rest just before the takeaway",
+     "confidence": 0.7
+    },
+    {
+     "p": "P2",
+     "name": "Shaft parallel · backswing",
+     "frame": 29,
+     "video_frame": 38,
+     "time_s": 1.2667,
+     "cue": "hand height (club not trackable)",
+     "confidence": 0.6
+    },
+    {
+     "p": "P3",
+     "name": "Lead arm parallel · backswing",
+     "frame": 35,
+     "video_frame": 44,
+     "time_s": 1.4667,
+     "cue": "lead wrist rises to lead-shoulder height",
+     "confidence": 0.75
+    },
+    {
+     "p": "P4",
+     "name": "Top",
+     "frame": 41,
+     "video_frame": 50,
+     "time_s": 1.6667,
+     "cue": "middle of the pause at the top",
+     "confidence": 0.8
+    },
+    {
+     "p": "P5",
+     "name": "Lead arm parallel · downswing",
+     "frame": 45,
+     "video_frame": 54,
+     "time_s": 1.8,
+     "cue": "hands drop through lead-arm-parallel height",
+     "confidence": 0.85
+    },
+    {
+     "p": "P6",
+     "name": "Shaft parallel · downswing",
+     "frame": 47,
+     "video_frame": 56,
+     "time_s": 1.8667,
+     "cue": "hand height (club not trackable)",
+     "confidence": 0.6
+    },
+    {
+     "p": "P7",
+     "name": "Impact",
+     "frame": 49,
+     "video_frame": 58,
+     "time_s": 1.9333,
+     "cue": "hands lowest point",
+     "confidence": 0.9
+    },
+    {
+     "p": "P8",
+     "name": "Shaft parallel · follow-through",
+     "frame": 50,
+     "video_frame": 59,
+     "time_s": 1.9667,
+     "cue": "clubhead passes hand height",
+     "confidence": 0.85
+    },
+    {
+     "p": "P9",
+     "name": "Trail arm parallel · follow-through",
+     "frame": 54,
+     "video_frame": 63,
+     "time_s": 2.1,
+     "cue": "shaft points up in the follow-through",
+     "confidence": 0.75
+    },
+    {
+     "p": "P10",
+     "name": "Finish",
+     "frame": 70,
+     "video_frame": 79,
+     "time_s": 2.6333,
+     "cue": "body and club come to rest",
+     "confidence": 0.7
+    }
+   ],
+   "tempo": {
+    "backswing_s": 0.8667,
+    "downswing_s": 0.2667,
+    "ratio": 3.25,
+    "takeaway_s": 0.4667,
+    "transition_s": 0.1333,
+    "delivery_s": 0.1333,
+    "release_s": 0.7
+   },
+   "flags": {
+    "address_before_clip": false,
+    "finish_after_clip": false
+   },
+   "reference": {
+    "label": "Planted (synthetic truth)",
+    "frames": {
+     "P1": 21,
+     "P2": 29,
+     "P3": 34,
+     "P4": 41,
+     "P5": 45,
+     "P6": 47,
+     "P7": 49,
+     "P8": 51,
+     "P9": 54,
+     "P10": 72
+    }
+   }
+  },
+  {
+   "id": "demo-range-pair-2",
+   "n": 7,
+   "source": {
+    "result_video": "demo-range-pair.mp4",
+    "video": "demo-range-pair.mp4",
+    "swing_index": 2,
+    "clip_start": 173,
+    "start_s": 5.767
+   },
+   "mode": "real-time",
+   "capture_fps": 30,
+   "capture_fps_source": "downswing-length",
+   "stored_fps": 30.0,
+   "timeline_fps": 30,
+   "frames": 89,
+   "width": 432,
+   "height": 576,
+   "video": "media/demo-range-pair-2.mp4",
+   "stills": {
+    "P1": "stills/demo-range-pair-2_P1.jpg",
+    "P2": "stills/demo-range-pair-2_P2.jpg",
+    "P3": "stills/demo-range-pair-2_P3.jpg",
+    "P4": "stills/demo-range-pair-2_P4.jpg",
+    "P5": "stills/demo-range-pair-2_P5.jpg",
+    "P6": "stills/demo-range-pair-2_P6.jpg",
+    "P7": "stills/demo-range-pair-2_P7.jpg",
+    "P8": "stills/demo-range-pair-2_P8.jpg",
+    "P9": "stills/demo-range-pair-2_P9.jpg",
+    "P10": "stills/demo-range-pair-2_P10.jpg"
+   },
+   "events": [
+    {
+     "p": "P1",
+     "name": "Address",
+     "frame": 15,
+     "video_frame": 188,
+     "time_s": 6.2667,
+     "cue": "hands at rest just before the takeaway",
+     "confidence": 0.7
+    },
+    {
+     "p": "P2",
+     "name": "Shaft parallel · backswing",
+     "frame": 30,
+     "video_frame": 203,
+     "time_s": 6.7667,
+     "cue": "hand height (club not trackable)",
+     "confidence": 0.6
+    },
+    {
+     "p": "P3",
+     "name": "Lead arm parallel · backswing",
+     "frame": 36,
+     "video_frame": 209,
+     "time_s": 6.9667,
+     "cue": "lead wrist rises to lead-shoulder height",
+     "confidence": 0.75
+    },
+    {
+     "p": "P4",
+     "name": "Top",
+     "frame": 42,
+     "video_frame": 215,
+     "time_s": 7.1667,
+     "cue": "middle of the pause at the top",
+     "confidence": 0.8
+    },
+    {
+     "p": "P5",
+     "name": "Lead arm parallel · downswing",
+     "frame": 46,
+     "video_frame": 219,
+     "time_s": 7.3,
+     "cue": "hands drop through lead-arm-parallel height",
+     "confidence": 0.85
+    },
+    {
+     "p": "P6",
+     "name": "Shaft parallel · downswing",
+     "frame": 48,
+     "video_frame": 221,
+     "time_s": 7.3667,
+     "cue": "hand height (club not trackable)",
+     "confidence": 0.6
+    },
+    {
+     "p": "P7",
+     "name": "Impact",
+     "frame": 50,
+     "video_frame": 223,
+     "time_s": 7.4333,
+     "cue": "hands lowest point",
+     "confidence": 0.9
+    },
+    {
+     "p": "P8",
+     "name": "Shaft parallel · follow-through",
+     "frame": 51,
+     "video_frame": 224,
+     "time_s": 7.4667,
+     "cue": "clubhead passes hand height",
+     "confidence": 0.85
+    },
+    {
+     "p": "P9",
+     "name": "Trail arm parallel · follow-through",
+     "frame": 55,
+     "video_frame": 228,
+     "time_s": 7.6,
+     "cue": "shaft points up in the follow-through",
+     "confidence": 0.75
+    },
+    {
+     "p": "P10",
+     "name": "Finish",
+     "frame": 70,
+     "video_frame": 243,
+     "time_s": 8.1,
+     "cue": "body and club come to rest",
+     "confidence": 0.7
+    }
+   ],
+   "tempo": {
+    "backswing_s": 0.9,
+    "downswing_s": 0.2667,
+    "ratio": 3.38,
+    "takeaway_s": 0.5,
+    "transition_s": 0.1333,
+    "delivery_s": 0.1333,
+    "release_s": 0.6667
+   },
+   "flags": {
+    "address_before_clip": false,
+    "finish_after_clip": false
+   },
+   "reference": {
+    "label": "Planted (synthetic truth)",
+    "frames": {
+     "P1": 22,
+     "P2": 30,
+     "P3": 35,
+     "P4": 42,
+     "P5": 46,
+     "P6": 48,
+     "P7": 50,
+     "P8": 52,
+     "P9": 55,
+     "P10": 73
+    }
+   }
+  }
+ ],
+ "accuracy": {
+  "title": "How close it gets",
+  "caption": "Analyzer vs hand-marked positions, leave-one-swing-out (error in frames)",
+  "note": "These figures are for the bundled default parameters. They were measured on 48 swings from one golfer and one camera setup (a phone filming down the line at a driving range; 33 swings in 120 fps slow motion, 15 in real time). Each swing was predicted with parameters fitted on the other 47 only (leave-one-swing-out), so these are out-of-sample numbers.",
+  "caveat": "Read them honestly: one golfer, one camera, one session, and few labels for P1, P9 and P10. Your swing, camera height and light will differ. The finish (P10) is the weakest position because where a swing ends is a judgement call: the analyzer waits for the hands to come to rest. If your own swings look consistently early or late, label a few and refit (swingpositions fit).",
+  "reference_labels": {
+   "golfer": "Golfer's own picks",
+   "assisted": "Assisted picks"
+  },
+  "rows": [
+   {
+    "p": "P1",
+    "reference": "golfer",
+    "capture_fps": 120,
+    "n": 2,
+    "mae": 2.5,
+    "within1": 0.0,
+    "within2": 0.5,
+    "within3": 1.0
+   },
+   {
+    "p": "P1",
+    "reference": "golfer",
+    "capture_fps": 30,
+    "n": 2,
+    "mae": 0.0,
+    "within1": 1.0,
+    "within2": 1.0,
+    "within3": 1.0
+   },
+   {
+    "p": "P2",
+    "reference": "golfer",
+    "capture_fps": 120,
+    "n": 19,
+    "mae": 0.84,
+    "within1": 0.8947,
+    "within2": 1.0,
+    "within3": 1.0
+   },
+   {
+    "p": "P2",
+    "reference": "golfer",
+    "capture_fps": 30,
+    "n": 2,
+    "mae": 0.0,
+    "within1": 1.0,
+    "within2": 1.0,
+    "within3": 1.0
+   },
+   {
+    "p": "P2",
+    "reference": "assisted",
+    "capture_fps": 120,
+    "n": 14,
+    "mae": 3.71,
+    "within1": 0.2857,
+    "within2": 0.4286,
+    "within3": 0.5
+   },
+   {
+    "p": "P3",
+    "reference": "golfer",
+    "capture_fps": 120,
+    "n": 16,
+    "mae": 1.81,
+    "within1": 0.5625,
+    "within2": 0.6875,
+    "within3": 0.875
+   },
+   {
+    "p": "P3",
+    "reference": "golfer",
+    "capture_fps": 30,
+    "n": 2,
+    "mae": 0.0,
+    "within1": 1.0,
+    "within2": 1.0,
+    "within3": 1.0
+   },
+   {
+    "p": "P3",
+    "reference": "assisted",
+    "capture_fps": 120,
+    "n": 17,
+    "mae": 2.41,
+    "within1": 0.4118,
+    "within2": 0.6471,
+    "within3": 0.7647
+   },
+   {
+    "p": "P4",
+    "reference": "golfer",
+    "capture_fps": 120,
+    "n": 14,
+    "mae": 1.43,
+    "within1": 0.5,
+    "within2": 0.9286,
+    "within3": 1.0
+   },
+   {
+    "p": "P4",
+    "reference": "golfer",
+    "capture_fps": 30,
+    "n": 2,
+    "mae": 0.5,
+    "within1": 1.0,
+    "within2": 1.0,
+    "within3": 1.0
+   },
+   {
+    "p": "P4",
+    "reference": "assisted",
+    "capture_fps": 120,
+    "n": 19,
+    "mae": 2.68,
+    "within1": 0.3158,
+    "within2": 0.6316,
+    "within3": 0.7895
+   },
+   {
+    "p": "P5",
+    "reference": "golfer",
+    "capture_fps": 120,
+    "n": 12,
+    "mae": 0.5,
+    "within1": 1.0,
+    "within2": 1.0,
+    "within3": 1.0
+   },
+   {
+    "p": "P5",
+    "reference": "golfer",
+    "capture_fps": 30,
+    "n": 2,
+    "mae": 1.0,
+    "within1": 1.0,
+    "within2": 1.0,
+    "within3": 1.0
+   },
+   {
+    "p": "P5",
+    "reference": "assisted",
+    "capture_fps": 120,
+    "n": 21,
+    "mae": 1.14,
+    "within1": 0.6667,
+    "within2": 0.9048,
+    "within3": 1.0
+   },
+   {
+    "p": "P5",
+    "reference": "assisted",
+    "capture_fps": 30,
+    "n": 1,
+    "mae": 1.0,
+    "within1": 1.0,
+    "within2": 1.0,
+    "within3": 1.0
+   },
+   {
+    "p": "P6",
+    "reference": "golfer",
+    "capture_fps": 120,
+    "n": 10,
+    "mae": 0.2,
+    "within1": 1.0,
+    "within2": 1.0,
+    "within3": 1.0
+   },
+   {
+    "p": "P6",
+    "reference": "golfer",
+    "capture_fps": 30,
+    "n": 4,
+    "mae": 0.0,
+    "within1": 1.0,
+    "within2": 1.0,
+    "within3": 1.0
+   },
+   {
+    "p": "P6",
+    "reference": "assisted",
+    "capture_fps": 120,
+    "n": 4,
+    "mae": 0.75,
+    "within1": 1.0,
+    "within2": 1.0,
+    "within3": 1.0
+   },
+   {
+    "p": "P7",
+    "reference": "golfer",
+    "capture_fps": 120,
+    "n": 9,
+    "mae": 0.33,
+    "within1": 1.0,
+    "within2": 1.0,
+    "within3": 1.0
+   },
+   {
+    "p": "P7",
+    "reference": "golfer",
+    "capture_fps": 30,
+    "n": 4,
+    "mae": 1.0,
+    "within1": 1.0,
+    "within2": 1.0,
+    "within3": 1.0
+   },
+   {
+    "p": "P7",
+    "reference": "assisted",
+    "capture_fps": 120,
+    "n": 24,
+    "mae": 0.75,
+    "within1": 0.9167,
+    "within2": 0.9583,
+    "within3": 1.0
+   },
+   {
+    "p": "P8",
+    "reference": "golfer",
+    "capture_fps": 120,
+    "n": 6,
+    "mae": 1.17,
+    "within1": 0.8333,
+    "within2": 0.8333,
+    "within3": 0.8333
+   },
+   {
+    "p": "P8",
+    "reference": "golfer",
+    "capture_fps": 30,
+    "n": 2,
+    "mae": 0.0,
+    "within1": 1.0,
+    "within2": 1.0,
+    "within3": 1.0
+   },
+   {
+    "p": "P9",
+    "reference": "golfer",
+    "capture_fps": 120,
+    "n": 3,
+    "mae": 2.67,
+    "within1": 0.6667,
+    "within2": 0.6667,
+    "within3": 0.6667
+   },
+   {
+    "p": "P9",
+    "reference": "golfer",
+    "capture_fps": 30,
+    "n": 2,
+    "mae": 0.0,
+    "within1": 1.0,
+    "within2": 1.0,
+    "within3": 1.0
+   },
+   {
+    "p": "P10",
+    "reference": "golfer",
+    "capture_fps": 120,
+    "n": 3,
+    "mae": 16.67,
+    "within1": 0.3333,
+    "within2": 0.3333,
+    "within3": 0.3333
+   },
+   {
+    "p": "P10",
+    "reference": "golfer",
+    "capture_fps": 30,
+    "n": 2,
+    "mae": 6.5,
+    "within1": 0.0,
+    "within2": 0.0,
+    "within3": 0.0
+   },
+   {
+    "p": "P10",
+    "reference": "assisted",
+    "capture_fps": 120,
+    "n": 18,
+    "mae": 11.11,
+    "within1": 0.0556,
+    "within2": 0.2778,
+    "within3": 0.4444
+   },
+   {
+    "p": "P10",
+    "reference": "assisted",
+    "capture_fps": 30,
+    "n": 3,
+    "mae": 6.33,
+    "within1": 0.3333,
+    "within2": 0.3333,
+    "within3": 0.6667
+   }
+  ]
+ }
+}
