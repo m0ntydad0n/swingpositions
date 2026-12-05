@@ -62,7 +62,7 @@ From a synthetic track (`swingpositions.synthetic.synthetic_track(capture_fps=12
 ```json
 {
   "schema_version": 1,
-  "tool": {"name": "swingpositions", "version": "0.1.0rc1"},
+  "tool": {"name": "swingpositions", "version": "0.1.0"},
   "video": {"name": "example_swing.npz", "stored_fps": 30.0},
   "capture_fps": 120,
   "capture_fps_source": "downswing-length",

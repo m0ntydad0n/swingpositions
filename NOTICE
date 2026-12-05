@@ -1,7 +1,12 @@
 swingpositions
-Copyright 2026 swingpositions contributors
+Copyright 2026 John Montgomery
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Bundled third-party files:
+- Barlow font (src/swingpositions/viewer_static/fonts/Barlow-*.woff2), Copyright 2017 The Barlow Project
+  Authors (https://github.com/jpt/barlow), SIL Open Font License 1.1; the licence text ships next to the
+  font files as OFL.txt.
 
 Third-party software used at run time (installed as dependencies, not bundled):
 - MediaPipe (https://github.com/google-ai-edge/mediapipe), Apache License 2.0.

@@ -4,14 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "swingpositions"
-version = "0.1.0rc1"
+version = "0.1.0"
 description = "Find the ten golf swing P-positions (P1-P10) and tempo in a down-the-line swing video."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.10"
-authors = [{ name = "swingpositions contributors" }]
-keywords = ["golf", "swing", "p-positions", "pose-estimation", "mediapipe", "tempo", "video-analysis"]
+authors = [{ name = "John Montgomery", email = "19865096+m0ntydad0n@users.noreply.github.com" }]
+keywords = ["golf", "swing", "p-positions", "pose-estimation", "mediapipe", "tempo", "video-analysis", "viewer"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -36,9 +36,15 @@ dependencies = [
     "opencv-contrib-python>=4.8",
 ]
 
+[project.urls]
+Homepage = "https://github.com/m0ntydad0n/swingpositions"
+Repository = "https://github.com/m0ntydad0n/swingpositions"
+Issues = "https://github.com/m0ntydad0n/swingpositions/issues"
+Changelog = "https://github.com/m0ntydad0n/swingpositions/blob/main/CHANGELOG.md"
+
 [project.optional-dependencies]
 test = ["pytest>=7"]
-dev = ["pytest>=7", "ruff>=0.5"]
+dev = ["pytest>=7", "ruff>=0.5", "build>=1"]
 
 [project.scripts]
 swingpositions = "swingpositions.cli:main"
@@ -47,7 +53,7 @@ swingpositions = "swingpositions.cli:main"
 packages = ["src/swingpositions"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/swingpositions", "tests", "docs", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md", "pyproject.toml"]
+include = ["src/swingpositions", "tests", "docs", "scripts", "README.md", "LICENSE", "NOTICE", "CHANGELOG.md", "pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
