@@ -409,6 +409,22 @@ def test_quickstart_skips_bad_videos_and_exits_3_when_none_work(tmp_path, monkey
     assert _json_out(capsys)["error"]["kind"] == "no_swing_found"
 
 
+@needs_examples
+def test_quickstart_without_model_offline_exits_5_with_a_hint(tmp_path, monkeypatch, capsys):
+    monkeypatch.delenv("SWINGPOSITIONS_MODEL", raising=False)
+    monkeypatch.setenv("SWINGPOSITIONS_CACHE", str(tmp_path / "cache"))
+
+    def offline(url, timeout=None):
+        raise urllib.error.URLError("nodename nor servname provided")
+
+    monkeypatch.setattr("urllib.request.urlopen", offline)
+    shutil.copy(EXAMPLES / "swing-1.mp4", tmp_path / "swing.mp4")
+    assert cli.main(["quickstart", str(tmp_path / "swing.mp4"), "--out", str(tmp_path / "o"), "--json"]) == 5
+    err = _json_out(capsys)["error"]
+    assert err["kind"] == "network" and err["message"].startswith("could not download the pose model")
+    assert "SWINGPOSITIONS_MODEL" in err["hint"]
+
+
 def test_quickstart_usage_errors(tmp_path, capsys):
     assert cli.main(["quickstart", "--json"]) == USAGE
     assert _json_out(capsys)["error"]["kind"] == "usage"

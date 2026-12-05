@@ -114,7 +114,14 @@ def run(
         try:
             model = str(ensure_model())
         except Exception as exc:  # noqa: BLE001
-            raise classify(exc) from exc
+            err = classify(exc)
+            if err.kind == "network":
+                err.message = f"could not download the pose model ({err.message})"
+                err.hint = (
+                    "Connect to the internet once (the model is cached afterwards), or set SWINGPOSITIONS_MODEL to a "
+                    "local copy of pose_landmarker_heavy.task."
+                )
+            raise err from exc
 
     out = os.path.abspath(out)
     res_dir = os.path.join(out, "results")
