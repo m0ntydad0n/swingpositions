@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+Agent-first onboarding: an AI agent can install swingpositions, check the machine, run everything and explain
+the result.
+
+- `swingpositions doctor [--json] [--fix] [--offline]`: Python, dependencies, MediaPipe, pose model (cached, or
+  its URL reachable: one HEAD request, skipped with `--offline`; `--fix` downloads it), cache folder, ffmpeg
+  (optional), browser (not required), example swings. Each check is ok / warn / fail with a one-line fix.
+- `swingpositions quickstart [VIDEO ...] [--example] [--coach coach.json] [--out DIR] [--serve PORT] [--open]
+  [--json]`: analyse every video, write the Coach Brain read, build the viewer, then print a short summary with next
+  steps (or a JSON summary). Videos that fail are skipped and listed. `--example` uses the three example swings from
+  a clone, or downloads them once from GitHub (about 16 MB, SHA-256 pinned, cached; `SWINGPOSITIONS_EXAMPLES_DIR`
+  for a local copy) and analyses their saved tracks (no pose model needed; `--retrack` runs pose estimation).
+  Works offline with local videos and a cached model.
+- `swingpositions explain [P1..P10|tempo|confidence|flags|capture-fps|video-limits|filming|coach]` and
+  `swingpositions profile template|validate` (coach and player profile templates ship in the package).
+- `--json` on `analyze`, `coach`, `doctor`, `quickstart`, `explain` and `profile validate`; failures print
+  `{"ok": false, "error": {"kind", "message", "hint", "exit_code"}}`. Every error now has a one-line hint.
+- Exit codes: 0 ok, 1 error, 2 invalid input, 3 no swing found, 4 setup not ready, 5 network/download failure.
+  Changed: `analyze` on a clip where the golfer is barely visible now exits 3 (was 1); an unreadable video or a
+  bad option value exits 2 (was 1).
+- Optional MCP server: `pip install "swingpositions[mcp]"`, `swingpositions mcp [--out-dir DIR]` (stdio; tools
+  doctor, analyze_video, coach, build_viewer, explain_position, quickstart; writes only under the out dir).
+- Agent files: `docs/agent-guide.md` (onboarding script, plain-language explanations, troubleshooting, command
+  reference with JSON shapes), `llms.txt`, Agent Skills `skills/swing-positions` and `skills/swing-coach`
+  (`npx skills add m0ntydad0n/swingpositions`), Claude Code plugin + marketplace, Cursor plugin, Gemini CLI
+  extension and `.mcp.json`. README: "Use it with your AI agent".
+- CI runs each skill's tested command block against the examples, the MCP server over stdio, a quickstart smoke
+  test from the wheel, and the Agent Skills / Claude Code / Gemini CLI validators.
+
 ## 0.2.0 (2026-12-05)
 
 Coach Brain.
