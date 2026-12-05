@@ -51,6 +51,7 @@ Python:
 
 ```python
 from swingpositions.coach import coach, baseline
+
 report, readout_md = coach(["swing.json"], coach_path="coach.json", baseline_path="baseline.json")
 ```
 

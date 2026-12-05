@@ -23,7 +23,9 @@ HAS_EXAMPLES = all((EXAMPLES / f"swing-{i}.npz").exists() for i in (1, 2, 3))
 KB = E.load_kb()
 FAULT_IDS = {f["id"] for f in KB["faults"]}
 # spelled with character classes so this file does not trip the repo's own private-word scan
-PRIVATE = re.compile(r"k[y]le|uneek[o]r|\bu[g]p\b|mighty netw[o]rks|lesson_hist[o]ry|st[a]rt[-_ ]right|298 [y]d|p7[9]0|aug[u]st", re.I)
+PRIVATE = re.compile(
+    r"k[y]le|uneek[o]r|\bu[g]p\b|mighty netw[o]rks|lesson_hist[o]ry|st[a]rt[-_ ]right|298 [y]d|p7[9]0|aug[u]st", re.I
+)
 EXAMPLE_COACH = {
     "schema": "coach-brain/coach.v1", "name": "Coach Example", "pronouns": {"subject": "she", "object": "her", "possessive": "her"},
     "focus": [{"id": "x", "text": "Keep the hips back through impact",
