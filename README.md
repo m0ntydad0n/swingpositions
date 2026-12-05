@@ -27,7 +27,31 @@ Then review every swing frame by frame in a static web viewer and fix any positi
 swingpositions viewer result.json --video my_swing.mov --out site/ --serve 8000
 ```
 
-> Status: 0.1.0, first release. Right-handed golfers, down-the-line camera only.
+> Status: 0.3.0. Right-handed golfers, down-the-line camera only.
+
+## Use it with your AI agent
+
+Paste this into Claude Code, Cursor, Gemini CLI, Codex or any agent that can run commands on your computer:
+
+```text
+Install swingpositions and help me analyze my golf swing videos.
+```
+
+The agent runs `swingpositions doctor`, asks you at most three questions (where your videos are, how they were
+filmed, whether you have a coach), runs `swingpositions quickstart` and explains the result. Without videos it shows
+you the three example swings first. Everything still runs locally. The agent instructions are in
+[docs/agent-guide.md](docs/agent-guide.md) (also [llms.txt](llms.txt)); to give your agent the skills up front:
+
+```sh
+npx skills add m0ntydad0n/swingpositions                         # Agent Skills, for most coding agents
+claude plugin marketplace add m0ntydad0n/swingpositions && claude plugin install swingpositions@swingpositions
+gemini extensions install https://github.com/m0ntydad0n/swingpositions
+git clone https://github.com/m0ntydad0n/swingpositions ~/.cursor/plugins/local/swingpositions   # Cursor
+```
+
+The plugins add the two skills (`swing-positions`, `swing-coach`) and a local MCP server, which needs
+`pip install "swingpositions[mcp]"` (`swingpositions mcp`; tools: doctor, analyze_video, coach, build_viewer,
+explain_position, quickstart). Inside Claude Code: `/plugin install swingpositions --marketplace m0ntydad0n/swingpositions`.
 
 ## What P1-P10 are
 
@@ -119,7 +143,11 @@ model storage on first use, checked against a pinned SHA-256 and kept in `~/.cac
 ## Usage
 
 ```sh
-swingpositions analyze VIDEO [--capture-fps N] [--out result.json] [--stills DIR]
+swingpositions doctor [--json] [--fix]           # is this machine ready? (ok / warn / fail, one-line fixes)
+swingpositions quickstart VIDEO [VIDEO ...] [--coach coach.json] [--out DIR] [--serve PORT] [--json]
+swingpositions quickstart --example              # the three example swings, end to end
+swingpositions explain [P1..P10|tempo|confidence|video-limits|filming]
+swingpositions analyze VIDEO [--capture-fps N] [--out result.json] [--stills DIR] [--json]
                              [--params my_params.json] [--save-track swing.npz]
 swingpositions track VIDEO --out swing.npz        # pose + club only, for refitting
 swingpositions fit LABELS.json TRACKS_DIR [--out my_params.json]
@@ -129,6 +157,10 @@ swingpositions viewer RESULT.json [RESULT2.json ...] --video VIDEO [--video VIDE
 swingpositions viewer --demo --out DIR [--serve PORT]
 ```
 
+- `quickstart` runs `analyze`, `coach` and `viewer` on all your videos in one go and writes everything to one
+  folder (default `./swingpositions-results`): `results/`, `coach/`, `site/` and `summary.json`. With `--json` it
+  prints a summary for scripts and agents; exit codes are 0 ok, 1 error, 2 invalid input, 3 no swing found,
+  4 setup not ready, 5 download failed ([docs/agent-guide.md](docs/agent-guide.md)).
 - `analyze` also accepts a saved `.npz` track instead of a video, which skips pose estimation.
 - `--stills DIR` writes one JPEG per position per swing (`swing1_P1.jpg` ...), cropped around the golfer.
 - The result JSON is documented in [docs/output-schema.md](docs/output-schema.md): for each swing, ten events

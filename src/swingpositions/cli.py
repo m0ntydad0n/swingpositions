@@ -403,6 +403,9 @@ def build_parser():
     ap = argparse.ArgumentParser(
         prog="swingpositions",
         description="Golf swing P1-P10 positions and tempo from a down-the-line video (right-handed golfer).",
+        epilog="New here, or an AI agent setting this up? Run `swingpositions doctor`, then `swingpositions quickstart "
+        "--example` (or `quickstart VIDEO ...`); add --json for machine-readable output. Agent guide: "
+        "https://github.com/m0ntydad0n/swingpositions/blob/main/docs/agent-guide.md",
     )
     ap.add_argument("--version", action="version", version=f"swingpositions {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
