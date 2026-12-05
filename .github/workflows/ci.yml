@@ -20,6 +20,16 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
 
+  viewer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Viewer unit tests (no dependencies)
+        run: node --test tests/viewer/*.test.mjs
+
   test:
     runs-on: ${{ matrix.os }}
     strategy:
